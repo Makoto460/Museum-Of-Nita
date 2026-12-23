@@ -1021,16 +1021,33 @@
             if (!file || !pendingUploadExhibitId) return;
             try {
                 showToast(t('photoCompressing'));
-                const dataUrl = await compressImageFile(file);
+                let dataUrl = null;
+                try {
+                    dataUrl = await compressImageFile(file);
+                } catch (compressErr) {
+                    // Fallback: if the photo is already small (<= 150 KB), read it directly without canvas re-encoding
+                    if (file.size <= 150 * 1024) {
+                        dataUrl = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = () => resolve(reader.result);
+                            reader.onerror = () => reject(new Error('Direct file read failed'));
+                            reader.readAsDataURL(file);
+                        });
+                    } else {
+                        throw compressErr;
+                    }
+                }
                 const ex = state.exhibits.find(item => item.id === pendingUploadExhibitId);
-                if (ex) {
+                if (ex && dataUrl) {
                     ex.image = dataUrl;
                     saveState();
                     renderExhibits();
                     showToast(t('photoUpdated'));
                 }
-            } catch (_) {
-                showToast(t('photoError'), true);
+            } catch (err) {
+                console.error('Photo upload failed:', err);
+                const reason = err?.message || t('photoError');
+                showToast(`${t('photoError')} (${reason})`, true);
             } finally {
                 pendingUploadExhibitId = null;
             }
@@ -1133,22 +1150,6 @@
             saveState();
             renderExhibits();
             showToast(t('frameAdded'));
-        });
-
-        // Add Exhibit Frame
-        document.getElementById('add-exhibit-btn').addEventListener('click', () => {
-            const newId = 'ex-' + Date.now();
-            state.exhibits.push({
-                id: newId,
-                title: 'New Memory',
-                date: 'New Chapter',
-                orientation: 'horizontal',
-                caption: 'Click Edit Plaque, toggle Frame orientation, or Upload Photo in Curator Mode.',
-                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
-            });
-            saveState();
-            renderExhibits();
-            showToast('New frame added!');
         });
 
         // Footer Settings Icon -> Curator PIN Modal (460546)
