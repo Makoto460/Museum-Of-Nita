@@ -847,6 +847,40 @@
             editExhibitModal.classList.add('modal-hidden');
         });
 
+        // Edit Christmas Letter Modal
+        const editLetterModal = document.getElementById('edit-letter-modal');
+        function openEditLetterModal() {
+            if (!state.curatorMode) {
+                showToast('Unlock Curator Mode first to edit the letter.', true);
+                return;
+            }
+            document.getElementById('letter-title-input').value = state.letter.title || DEFAULT_LETTER.title;
+            document.getElementById('letter-body-input').value = state.letter.body || DEFAULT_LETTER.body;
+            document.getElementById('letter-signature-input').value = state.letter.signature || DEFAULT_LETTER.signature;
+            editLetterModal.classList.remove('modal-hidden');
+            setTimeout(() => document.getElementById('letter-title-input').focus(), 80);
+        }
+        function closeEditLetterModal() {
+            editLetterModal.classList.add('modal-hidden');
+        }
+        document.getElementById('edit-letter-btn').addEventListener('click', openEditLetterModal);
+        document.getElementById('cancel-edit-letter-btn').addEventListener('click', closeEditLetterModal);
+        editLetterModal.addEventListener('click', (e) => {
+            if (e.target === editLetterModal) closeEditLetterModal();
+        });
+        document.getElementById('edit-letter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.letter = {
+                title: document.getElementById('letter-title-input').value.trim() || DEFAULT_LETTER.title,
+                body: document.getElementById('letter-body-input').value.trim() || DEFAULT_LETTER.body,
+                signature: document.getElementById('letter-signature-input').value.trim() || DEFAULT_LETTER.signature
+            };
+            saveState();
+            renderLetter();
+            closeEditLetterModal();
+            showToast('Christmas letter saved & synced!');
+        });
+
         // Add Exhibit Frame
         document.getElementById('add-exhibit-btn').addEventListener('click', () => {
             const newId = 'ex-' + Date.now();
