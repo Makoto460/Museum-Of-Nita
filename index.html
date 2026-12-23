@@ -122,9 +122,9 @@
                     <path d="M7 11V7a5 5 0 0110 0v4"/>
                 </svg>
             </div>
-            <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-1">Private Christmas Exhibit</p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-2">The Museum of Us</h1>
-            <p class="text-xs sm:text-sm text-charcoal/70 mb-6">Enter the 6-digit passcode to unlock this exhibit for Nita.</p>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-1" data-i18n="privateExhibit">Private Christmas Exhibit</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-2" data-i18n="museumTitle">The Museum of Us</h1>
+            <p class="text-xs sm:text-sm text-charcoal/70 mb-6" data-i18n="pinSubtitle">Enter the 6-digit passcode to unlock this exhibit for Nita.</p>
 
             <!-- 6 Individual Square PIN Boxes -->
             <div id="pin-container" class="flex items-center justify-center gap-2 sm:gap-2.5 mb-4">
@@ -139,8 +139,8 @@
             <p id="pin-error" class="text-xs text-burgundy font-medium min-h-[18px] mb-4"></p>
 
             <div class="flex items-center justify-center gap-3">
-                <button id="toggle-pin-visibility" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream transition">Show Digits</button>
-                <button id="clear-pin-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-charcoal/70 hover:bg-cream transition">Clear</button>
+                <button id="toggle-pin-visibility" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream transition" data-i18n="showDigits">Show Digits</button>
+                <button id="clear-pin-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-charcoal/70 hover:bg-cream transition" data-i18n="clear">Clear</button>
             </div>
         </div>
     </div>
@@ -151,8 +151,8 @@
         <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-brass/30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold leading-none">Christmas Exhibit</p>
-                    <h2 class="font-serif text-lg sm:text-2xl font-semibold text-forest truncate">The Museum of Us</h2>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold leading-none" data-i18n="headerTag">Christmas Exhibit</p>
+                    <h2 class="font-serif text-lg sm:text-2xl font-semibold text-forest truncate" data-i18n="museumTitle">The Museum of Us</h2>
                 </div>
 
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -162,7 +162,7 @@
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                             <path d="M7 11V7a5 5 0 0110 0v4"/>
                         </svg>
-                        <span class="hidden sm:inline">Lock Museum</span>
+                        <span class="hidden sm:inline" data-i18n="lockMuseum">Lock Museum</span>
                     </button>
 
                     <!-- Cloud Sync Status Pill (Locked / Non-clickable) -->
@@ -170,6 +170,12 @@
                         <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
                         <span id="cloud-label" class="hidden md:inline">Local Only</span>
                     </button>
+
+                    <!-- Dual-Language Toggle (EN / ID) -->
+                    <div id="lang-toggle" class="inline-flex items-center rounded-full border border-brass/40 bg-cream/80 p-0.5 text-[11px] font-medium text-forest" role="group" aria-label="Language">
+                        <button type="button" data-lang="en" class="px-2 py-1 rounded-full transition">EN</button>
+                        <button type="button" data-lang="id" class="px-2 py-1 rounded-full transition">ID</button>
+                    </div>
 
                     <!-- Snow Toggle Button -->
                     <button id="snow-toggle-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium" title="Toggle falling snow">
@@ -183,11 +189,11 @@
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
             <!-- Hero Section -->
             <section class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-up">
-                <p class="text-xs uppercase tracking-[0.28em] text-burgundy font-semibold mb-2">Merry Christmas, Nita</p>
-                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-forest leading-tight mb-4">
+                <p class="text-xs uppercase tracking-[0.28em] text-burgundy font-semibold mb-2" data-i18n="heroGreeting">Merry Christmas, Nita</p>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-forest leading-tight mb-4" data-i18n="heroTitle">
                     A Quiet Gallery of Our Favorite Moments
                 </h1>
-                <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+                <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed" data-i18n="heroSubtitle">
                     Every frame holds a memory, a laugh, and a reason why my heart always chooses you. Tap any frame to step closer.
                 </p>
             </section>
@@ -201,8 +207,8 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
-                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
+                        <p class="text-sm font-semibold text-brass-light" data-i18n="curatorActive">Curator Mode Active</p>
+                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed" data-i18n="curatorNote">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -218,7 +224,7 @@
             <section class="max-w-3xl mx-auto fade-up">
                 <div class="museum-frame">
                     <div class="bg-ivory rounded-lg p-6 sm:p-10 md:p-12 border border-brass/30 text-center">
-                        <p class="text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-2">Final Wing · A Letter</p>
+                        <p class="text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-2" data-i18n="letterWing">Final Wing · A Letter</p>
                         <h3 id="letter-title" class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-6">For Jernita</h3>
                         <div id="letter-body" class="text-sm sm:text-base text-charcoal/85 leading-relaxed whitespace-pre-line text-left sm:text-center max-w-xl mx-auto mb-8"></div>
                         <p id="letter-signature" class="font-serif text-xl italic text-forest font-semibold"></p>
@@ -234,7 +240,7 @@
         <!-- Footer -->
         <footer class="border-t border-brass/25 bg-cream/60 py-6 px-4 text-center">
             <div class="max-w-6xl mx-auto flex flex-col items-center justify-center gap-3">
-                <p class="font-serif text-base text-forest">Curated with love for Nita · Merry Christmas</p>
+                <p class="font-serif text-base text-forest" data-i18n="footerText">Curated with love for Nita · Merry Christmas</p>
                 <!-- Discreet Curator Settings Gear Icon (Locked with 460546) -->
                 <button id="footer-settings-btn" type="button" class="p-2 rounded-full text-charcoal/40 hover:text-forest hover:bg-brass/15 transition" title="Curator Settings" aria-label="Curator Settings">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -267,8 +273,8 @@
                     <p id="spotlight-caption" class="text-xs sm:text-sm text-charcoal/75 mt-1"></p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button id="spotlight-prev-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream">Prev</button>
-                    <button id="spotlight-next-btn" type="button" class="px-3.5 py-2 rounded-full bg-forest text-xs font-medium text-ivory hover:bg-forest-light">Next</button>
+                    <button id="spotlight-prev-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream" data-i18n="prev">Prev</button>
+                    <button id="spotlight-next-btn" type="button" class="px-3.5 py-2 rounded-full bg-forest text-xs font-medium text-ivory hover:bg-forest-light" data-i18n="next">Next</button>
                 </div>
             </div>
         </div>
@@ -277,31 +283,31 @@
     <!-- EDIT EXHIBIT PLAQUE & ORIENTATION MODAL -->
     <div id="edit-exhibit-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <h3 class="font-serif text-2xl font-semibold text-forest mb-4">Edit Exhibit Plaque</h3>
+            <h3 class="font-serif text-2xl font-semibold text-forest mb-4" data-i18n="editPlaqueModalTitle">Edit Exhibit Plaque</h3>
             <form id="edit-exhibit-form" class="space-y-3">
                 <input type="hidden" id="edit-exhibit-id">
                 <div>
-                    <label for="edit-exhibit-title" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Title</label>
+                    <label for="edit-exhibit-title" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelTitle">Title</label>
                     <input type="text" id="edit-exhibit-title" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
                 </div>
                 <div>
-                    <label for="edit-exhibit-date" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Date / Tag</label>
+                    <label for="edit-exhibit-date" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelDate">Date / Tag</label>
                     <input type="text" id="edit-exhibit-date" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
                 </div>
                 <div>
-                    <label for="edit-exhibit-orientation" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Frame Orientation</label>
+                    <label for="edit-exhibit-orientation" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelOrientation">Frame Orientation</label>
                     <select id="edit-exhibit-orientation" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm text-forest">
-                        <option value="horizontal">Horizontal (Landscape 4:3)</option>
-                        <option value="portrait">Portrait (Vertical 3:4)</option>
+                        <option value="horizontal" data-i18n="orientationHorizontal">Horizontal (Landscape 4:3)</option>
+                        <option value="portrait" data-i18n="orientationPortrait">Portrait (Vertical 3:4)</option>
                     </select>
                 </div>
                 <div>
-                    <label for="edit-exhibit-caption" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Caption</label>
+                    <label for="edit-exhibit-caption" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelCaption">Caption</label>
                     <textarea id="edit-exhibit-caption" rows="3" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button id="cancel-edit-exhibit-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Save Plaque</button>
+                    <button id="cancel-edit-exhibit-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light" data-i18n="savePlaque">Save Plaque</button>
                 </div>
             </form>
         </div>
@@ -310,23 +316,23 @@
     <!-- EDIT LETTER MODAL -->
     <div id="edit-letter-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <h3 class="font-serif text-2xl font-semibold text-forest mb-4">Edit Christmas Letter</h3>
+            <h3 class="font-serif text-2xl font-semibold text-forest mb-4" data-i18n="editLetter">Edit Christmas Letter</h3>
             <form id="edit-letter-form" class="space-y-3">
                 <div>
-                    <label for="letter-title-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Title</label>
+                    <label for="letter-title-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelTitle">Title</label>
                     <input type="text" id="letter-title-input" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
                 </div>
                 <div>
-                    <label for="letter-body-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Letter Body</label>
+                    <label for="letter-body-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelLetterBody">Letter Body</label>
                     <textarea id="letter-body-input" rows="7" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
                 </div>
                 <div>
-                    <label for="letter-signature-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Signature</label>
+                    <label for="letter-signature-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelSignature">Signature</label>
                     <input type="text" id="letter-signature-input" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button id="cancel-edit-letter-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Save Letter</button>
+                    <button id="cancel-edit-letter-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light" data-i18n="saveLetter">Save Letter</button>
                 </div>
             </form>
         </div>
@@ -337,8 +343,8 @@
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Real-Time Multi-Device Sync</p>
-                    <h3 id="cloud-setup-title" class="font-serif text-xl font-semibold text-forest">Cloud Sync Setup</h3>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold" data-i18n="cloudSubtitle">Real-Time Multi-Device Sync</p>
+                    <h3 id="cloud-setup-title" class="font-serif text-xl font-semibold text-forest" data-i18n="cloudTitle">Cloud Sync Setup</h3>
                 </div>
                 <button id="close-cloud-modal-btn" type="button" class="p-1.5 rounded-full hover:bg-cream text-charcoal/60">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -346,24 +352,24 @@
                     </svg>
                 </button>
             </div>
-            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-4">
-                Your Firebase project (<code class="bg-white px-1 rounded">museum-of-nita</code>) is already wired in. Use this modal only if you want to switch rooms or inspect the config.
+            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-4" data-i18n="cloudDesc">
+                Your Firebase project (museum-of-nita) is already wired in. Use this modal only if you want to switch rooms or inspect the config.
             </p>
             <form id="cloud-config-form" class="space-y-3">
                 <div>
-                    <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Museum Room ID</label>
+                    <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="roomIdLabel">Museum Room ID</label>
                     <input type="text" id="cloud-room-id" value="nita-christmas-2026" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs sm:text-sm">
                 </div>
                 <div>
-                    <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Firebase Config (JSON or JS Object)</label>
+                    <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="configLabel">Firebase Config (JSON or JS Object)</label>
                     <textarea id="cloud-config-json" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
                 </div>
                 <p id="cloud-modal-feedback" class="text-xs text-burgundy min-h-[18px]"></p>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <button id="disconnect-cloud-btn" type="button" class="px-3.5 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10">Use Local Only</button>
+                    <button id="disconnect-cloud-btn" type="button" class="px-3.5 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10" data-i18n="useLocalOnly">Use Local Only</button>
                     <div class="flex gap-2">
-                        <button id="cancel-cloud-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
-                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Connect &amp; Sync</button>
+                        <button id="cancel-cloud-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream" data-i18n="cancel">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm" data-i18n="connectSync">Connect &amp; Sync</button>
                     </div>
                 </div>
             </form>
@@ -401,8 +407,8 @@
         const CURATOR_PIN = '460546';
         const UNLOCK_SESSION_KEY = 'museum_of_us_unlocked_v1';
         const DEFAULT_ROOM_ID = 'nita-christmas-2026';
+        const LANG_STORAGE_KEY = 'museum_of_us_lang_v1';
 
-        // Your Firebase Web Config (auto-connects for Nita)
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAhIlGtyFUktpB8CuzIEZn_ys0zKAAylnc",
             authDomain: "museum-of-nita.firebaseapp.com",
@@ -412,66 +418,25 @@
             appId: "1:298464980795:web:c55f0bc3b35348bf6dd11e"
         };
 
+        const DEFAULT_LETTER = {
+            title: 'For Jernita',
+            body: 'Merry Christmas, Nita. Every quiet moment with you has become my favorite place to return to.',
+            signature: 'Always yours'
+        };
+
         const DEFAULT_EXHIBITS = [
             {
                 id: 'ex-1',
-                title: 'Where Our Story Began',
-                date: 'First Chapter',
+                title: 'The Coffee Run That Changed Everything',
+                date: 'Chapter 01',
                 orientation: 'horizontal',
-                caption: 'The moment everything quietly shifted and life became warmer.',
-                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo+1'
-            },
-            {
-                id: 'ex-2',
-                title: 'August 31st',
-                date: 'Our Anniversary',
-                orientation: 'horizontal',
-                caption: 'The day we chose each other over pride and never looked back.',
-                image: 'https://placehold.co/800x600/6E222A/FAF7F2?text=Upload+Photo+2'
-            },
-            {
-                id: 'ex-3',
-                title: 'Your Favorite Smile',
-                date: 'Exhibit III',
-                orientation: 'portrait',
-                caption: 'The quiet joy that turns every ordinary day into something rare.',
-                image: 'https://placehold.co/600x800/284C3B/FAF7F2?text=Upload+Photo+3'
-            },
-            {
-                id: 'ex-4',
-                title: 'Little Monthly Dates',
-                date: 'Tradition',
-                orientation: 'horizontal',
-                caption: 'One full day each month—matching outfits, shared coffee, and unhurried laughter.',
-                image: 'https://placehold.co/800x600/8C6B2C/FAF7F2?text=Upload+Photo+4'
-            },
-            {
-                id: 'ex-5',
-                title: 'Our Sanctuary',
-                date: 'Home',
-                orientation: 'horizontal',
-                caption: 'Home is no longer a place on a map; it is wherever you are.',
-                image: 'https://placehold.co/800x600/1B3529/FAF7F2?text=Upload+Photo+5'
-            },
-            {
-                id: 'ex-6',
-                title: 'Looking Ahead',
-                date: 'Future',
-                orientation: 'horizontal',
-                caption: 'Here is to every Christmas, every morning coffee, and every year to come.',
-                image: 'https://placehold.co/800x600/6E222A/D9BE80?text=Upload+Photo+6'
+                caption: 'Where a simple afternoon first turned my world upside down.',
+                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Memory+01'
             }
         ];
 
-        const DEFAULT_LETTER = {
-            title: 'For Jernita, This Christmas',
-            body: `Merry Christmas, my love.\n\nIf I could wrap up every quiet laugh, every late-night call, and every reason you make my days brighter, it still would not be enough to show how grateful I am for you.\n\nThank you for choosing me, for being my peace, and for walking beside me through every season. I hope this little museum reminds you that you are deeply cherished—today, tomorrow, and in all the years ahead.`,
-            signature: 'Always yours, with all my love'
-        };
-
-        // App State
         let state = {
-            exhibits: [],
+            exhibits: DEFAULT_EXHIBITS.map(item => ({ ...item })),
             letter: { ...DEFAULT_LETTER },
             curatorMode: false,
             snowEnabled: true
@@ -480,7 +445,6 @@
         let pendingUploadExhibitId = null;
         let currentSpotlightIndex = 0;
 
-        // Cloud Sync State
         let cloudConfig = null;
         let cloudRoomId = DEFAULT_ROOM_ID;
         let cloudDb = null;
@@ -488,44 +452,147 @@
         let cloudUnsubscribe = null;
         let isApplyingRemoteSnapshot = false;
 
-        // Toast Helper
-        let toastTimer = null;
-        function showToast(msg, isError = false) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.toggle('bg-burgundy', isError);
-            el.classList.toggle('bg-forest', !isError);
-            el.classList.remove('opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2800);
+        function normalizeExhibit(ex = {}) {
+            return {
+                id: ex.id || ('ex-' + Math.random().toString(36).slice(2, 8)),
+                title: ex.title || 'Untitled Memory',
+                date: ex.date || '',
+                orientation: ex.orientation === 'portrait' ? 'portrait' : 'horizontal',
+                caption: ex.caption || '',
+                image: ex.image || 'https://placehold.co/800x600/1B3529/D9BE80?text=Photo'
+            };
         }
 
-        // Cloud Sync UI
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.toggle('bg-burgundy', Boolean(isError));
+            toast.classList.toggle('bg-forest', !isError);
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        function saveLocalCacheOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    exhibits: state.exhibits,
+                    letter: state.letter,
+                    curatorMode: state.curatorMode,
+                    snowEnabled: state.snowEnabled
+                }));
+            } catch (err) {
+                console.error('Failed to save local cache:', err);
+                showToast('Local storage full. Try smaller photos.', true);
+            }
+        }
+
+        async function pushStateToCloud() {
+            if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
+            try {
+                const museumRef = doc(cloudDb, 'museums', cloudRoomId);
+                await setDoc(museumRef, {
+                    exhibitsJson: JSON.stringify(state.exhibits),
+                    letter: { ...state.letter },
+                    updatedAt: Date.now()
+                }, { merge: true });
+                updateCloudStatusUI('synced');
+            } catch (err) {
+                console.error('Cloud sync write error:', err);
+                updateCloudStatusUI('error', 'Could not push update to Firestore.');
+            }
+        }
+
+        function saveState() {
+            saveLocalCacheOnly();
+            if (cloudDb && cloudUser && !isApplyingRemoteSnapshot) {
+                pushStateToCloud();
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0) {
+                        state.exhibits = parsed.exhibits.map(normalizeExhibit);
+                    }
+                    if (parsed.letter && typeof parsed.letter === 'object') {
+                        state.letter = { ...DEFAULT_LETTER, ...parsed.letter };
+                    }
+                    if (typeof parsed.snowEnabled === 'boolean') {
+                        state.snowEnabled = parsed.snowEnabled;
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load local state:', err);
+            }
+            // Always start in Visitor Mode on initial load
+            state.curatorMode = false;
+        }
+
+        function compressImageFile(file, maxDim = 900, quality = 0.68) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('File read error'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Image decode error'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const c = document.createElement('canvas');
+                        c.width = width;
+                        c.height = height;
+                        const cctx = c.getContext('2d');
+                        cctx.drawImage(img, 0, 0, width, height);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         function updateCloudStatusUI(status, detailText = '') {
             const dot = document.getElementById('cloud-dot');
             const label = document.getElementById('cloud-label');
             const note = document.getElementById('curator-sync-note');
+            if (!dot || !label) return;
             if (status === 'synced') {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                label.textContent = 'Live Sync';
-                if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, frame orientation, plaque, and letter update syncs with Nita.`;
+                label.textContent = t('liveSync');
+                if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}).`;
             } else if (status === 'connecting') {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
-                label.textContent = 'Syncing...';
+                label.textContent = t('syncing');
             } else if (status === 'error') {
                 dot.className = 'w-2 h-2 rounded-full bg-burgundy';
-                label.textContent = 'Sync Error';
-                if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache.';
+                label.textContent = t('syncError');
+                if (note && detailText) note.textContent = detailText;
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-brass-dark';
-                label.textContent = 'Local Only';
-                if (note) note.textContent = 'Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques.';
+                label.textContent = t('localOnly');
             }
         }
 
         function parseFirebaseConfigInput(rawText) {
             const trimmed = (rawText || '').trim();
-            if (!trimmed) return null;
+            if (!trimmed) return DEFAULT_FIREBASE_CONFIG;
             const match = trimmed.match(/\{[\s\S]*\}/);
             const candidate = match ? match[0] : trimmed;
             try {
@@ -544,7 +611,7 @@
                 const raw = localStorage.getItem(CLOUD_CFG_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && parsed.config && parsed.config.apiKey && parsed.config.projectId) {
+                    if (parsed?.config?.apiKey && parsed?.config?.projectId) {
                         return { config: parsed.config, roomId: parsed.roomId || DEFAULT_ROOM_ID };
                     }
                 }
@@ -552,13 +619,9 @@
             return { config: DEFAULT_FIREBASE_CONFIG, roomId: DEFAULT_ROOM_ID };
         }
 
-        function getMuseumDocRef() {
-            return doc(cloudDb, 'museums', cloudRoomId);
-        }
-
         async function connectCloudSync(config, roomId = DEFAULT_ROOM_ID) {
-            if (!config || !config.apiKey || !config.projectId) {
-                updateCloudStatusUI('error', 'Missing apiKey or projectId.');
+            if (!config?.apiKey || !config?.projectId) {
+                updateCloudStatusUI('error', 'Missing Firebase apiKey or projectId.');
                 return false;
             }
             if (cloudUnsubscribe) {
@@ -568,70 +631,48 @@
             updateCloudStatusUI('connecting');
             cloudConfig = config;
             cloudRoomId = (roomId || DEFAULT_ROOM_ID).trim().replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_ROOM_ID;
-
             try {
-                const appName = `museum-${cloudRoomId}-${config.projectId}`;
-                const app = initializeApp(config, appName);
+                const app = initializeApp(config, `museum-${cloudRoomId}-${config.projectId}`);
                 const auth = getAuth(app);
                 await signInAnonymously(auth);
                 cloudUser = auth.currentUser;
+                if (!cloudUser) throw new Error('Anonymous sign-in failed');
                 cloudDb = getFirestore(app);
-                const museumRef = getMuseumDocRef();
-
-                cloudUnsubscribe = onSnapshot(
-                    museumRef,
-                    (snapshot) => {
-                        updateCloudStatusUI('synced');
-                        if (!snapshot.exists()) {
-                            pushStateToCloud();
-                            return;
-                        }
-                        const data = snapshot.data() || {};
-                        let remoteExhibits = state.exhibits;
-                        if (typeof data.exhibitsJson === 'string') {
-                            try { remoteExhibits = JSON.parse(data.exhibitsJson); } catch (_) {}
-                        }
-                        isApplyingRemoteSnapshot = true;
-                        if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
-                            state.exhibits = remoteExhibits.map(normalizeExhibit);
-                        }
-                        if (data.letter && typeof data.letter === 'object') {
-                            state.letter = { ...DEFAULT_LETTER, ...data.letter };
-                        }
-                        saveLocalCacheOnly();
-                        renderExhibits();
-                        renderLetter();
-                        isApplyingRemoteSnapshot = false;
-                    },
-                    (err) => {
-                        console.error('Firestore listener error:', err);
-                        updateCloudStatusUI('error', 'Firestore read blocked. Check Anonymous Auth & Firestore Rules.');
+                const museumRef = doc(cloudDb, 'museums', cloudRoomId);
+                cloudUnsubscribe = onSnapshot(museumRef, (snap) => {
+                    updateCloudStatusUI('synced');
+                    if (!snap.exists()) {
+                        pushStateToCloud();
+                        return;
                     }
-                );
-
+                    const data = snap.data() || {};
+                    let remoteExhibits = state.exhibits;
+                    if (typeof data.exhibitsJson === 'string') {
+                        try { remoteExhibits = JSON.parse(data.exhibitsJson); } catch (_) {}
+                    }
+                    isApplyingRemoteSnapshot = true;
+                    if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
+                        state.exhibits = remoteExhibits.map(normalizeExhibit);
+                    }
+                    if (data.letter && typeof data.letter === 'object') {
+                        state.letter = { ...DEFAULT_LETTER, ...data.letter };
+                    }
+                    saveLocalCacheOnly();
+                    renderExhibits();
+                    renderLetter();
+                    isApplyingRemoteSnapshot = false;
+                }, (err) => {
+                    console.error('Firestore listener error:', err);
+                    updateCloudStatusUI('error', 'Firestore read blocked.');
+                });
                 try {
                     localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ config: cloudConfig, roomId: cloudRoomId }));
                 } catch (_) {}
                 return true;
             } catch (err) {
                 console.error('Cloud sync failed:', err);
-                updateCloudStatusUI('error', err.message || 'Could not connect to Firebase.');
+                updateCloudStatusUI('error', err.message || 'Connection failed.');
                 return false;
-            }
-        }
-
-        async function pushStateToCloud() {
-            if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
-            try {
-                await setDoc(getMuseumDocRef(), {
-                    exhibitsJson: JSON.stringify(state.exhibits),
-                    letter: { ...state.letter },
-                    updatedAt: Date.now()
-                }, { merge: true });
-                updateCloudStatusUI('synced');
-            } catch (err) {
-                console.error('Push failed:', err);
-                updateCloudStatusUI('error', 'Could not save to cloud (photo may be too large for Firestore 1MB limit).');
             }
         }
 
@@ -648,90 +689,218 @@
             showToast('Switched to Local Only mode.');
         }
 
-        function normalizeExhibit(ex) {
-            const orientation = ex && ex.orientation === 'portrait' ? 'portrait' : 'horizontal';
-            return {
-                id: ex.id || ('ex-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                title: ex.title || 'Untitled Memory',
-                date: ex.date || '',
-                orientation,
-                caption: ex.caption || '',
-                image: ex.image || 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
-            };
-        }
+        const I18N = {
+            en: {
+                privateExhibit: 'Private Christmas Exhibit',
+                museumTitle: 'The Museum of Us',
+                pinSubtitle: 'Enter the 6-digit passcode to unlock this exhibit for Nita.',
+                showDigits: 'Show Digits',
+                hideDigits: 'Hide Digits',
+                clear: 'Clear',
+                headerTag: 'Christmas Exhibit',
+                lockMuseum: 'Lock Museum',
+                liveSync: 'Live Sync',
+                localOnly: 'Local Only',
+                syncing: 'Syncing...',
+                syncError: 'Sync Error',
+                heroGreeting: 'Merry Christmas, Nita',
+                heroTitle: 'A Quiet Gallery of Our Favorite Moments',
+                heroSubtitle: 'Every frame holds a memory, a laugh, and a reason why my heart always chooses you. Tap any frame to step closer.',
+                curatorActive: 'Curator Mode Active',
+                curatorNote: 'Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.',
+                letterWing: 'Final Wing · A Letter',
+                footerText: 'Curated with love for Nita · Merry Christmas',
+                curatorTitle: 'Curator Access',
+                curatorPrompt: 'Enter the curator passcode to edit exhibits or settings.',
+                unlock: 'Unlock',
+                editLetter: 'Edit Christmas Letter',
+                frameHorizontal: 'Horizontal',
+                framePortrait: 'Portrait',
+                orientationHorizontal: 'Horizontal (Landscape 4:3)',
+                orientationPortrait: 'Portrait (Vertical 3:4)',
+                uploadPhoto: 'Upload Photo',
+                editPlaque: 'Edit Plaque',
+                editPlaqueModalTitle: 'Edit Exhibit Plaque',
+                deleteFrame: 'Delete',
+                addFrame: '+ Add Frame',
+                previewVisitor: 'Preview as Visitor',
+                save: 'Save',
+                savePlaque: 'Save Plaque',
+                saveLetter: 'Save Letter',
+                cancel: 'Cancel',
+                prev: 'Prev',
+                next: 'Next',
+                labelTitle: 'Title',
+                labelDate: 'Date / Tag',
+                labelOrientation: 'Frame Orientation',
+                labelCaption: 'Caption',
+                labelLetterBody: 'Letter Body',
+                labelSignature: 'Signature',
+                cloudSubtitle: 'Real-Time Multi-Device Sync',
+                cloudTitle: 'Cloud Sync Setup',
+                cloudDesc: 'Your Firebase project (museum-of-nita) is already wired in. Use this modal only if you want to switch rooms or inspect the config.',
+                roomIdLabel: 'Museum Room ID',
+                configLabel: 'Firebase Config (JSON or JS Object)',
+                useLocalOnly: 'Use Local Only',
+                connectSync: 'Connect & Sync',
+                exhibitBadge: 'Exhibit',
+                spotlightOf: 'of',
+                wrongPin: 'Incorrect passcode. Please try again.',
+                wrongCuratorPin: 'Incorrect curator passcode.',
+                curatorUnlocked: 'Curator Mode unlocked.',
+                returnedVisitor: 'Returned to Visitor Mode.',
+                frameAdded: 'New frame added!',
+                frameRemoved: 'Exhibit removed.',
+                plaqueSaved: 'Plaque & frame saved!',
+                letterSaved: 'Christmas letter saved & synced!',
+                photoCompressing: 'Compressing & saving photo...',
+                photoUpdated: 'Photo updated & synced!',
+                photoError: 'Could not process that image.',
+                localOnlyToast: 'Switched to Local Only mode.',
+                langChangedId: 'Bahasa diubah ke Indonesia.',
+                langChangedEn: 'Language switched to English.',
+                snowOn: '❄ On',
+                snowOff: '❄ Off'
+            },
+            id: {
+                privateExhibit: 'Pameran Natal Pribadi',
+                museumTitle: 'Museum Kita',
+                pinSubtitle: 'Masukkan 6 digit kode sandi untuk membuka pameran ini untuk Nita.',
+                showDigits: 'Tampilkan Angka',
+                hideDigits: 'Sembunyikan Angka',
+                clear: 'Hapus',
+                headerTag: 'Pameran Natal',
+                lockMuseum: 'Kunci Museum',
+                liveSync: 'Sinkron Langsung',
+                localOnly: 'Lokal Saja',
+                syncing: 'Menyinkronkan...',
+                syncError: 'Gagal Sinkron',
+                heroGreeting: 'Selamat Natal, Nita',
+                heroTitle: 'Galeri Tenang dari Momen Favorit Kita',
+                heroSubtitle: 'Setiap bingkai menyimpan kenangan, tawa, dan alasan mengapa hatiku selalu memilihmu. Ketuk bingkai mana pun untuk melihat lebih dekat.',
+                curatorActive: 'Mode Kurator Aktif',
+                curatorNote: 'Unggah foto sendiri, atur bingkai menjadi Horizontal atau Potret, dan sesuaikan plakat. Sinkronisasi Awan otomatis berbagi pembaruan dengan Nita.',
+                letterWing: 'Ruang Terakhir · Sepucuk Surat',
+                footerText: 'Dikurasi dengan cinta untuk Nita · Selamat Natal',
+                curatorTitle: 'Akses Kurator',
+                curatorPrompt: 'Masukkan kode sandi kurator untuk mengedit pameran atau pengaturan.',
+                unlock: 'Buka Kunci',
+                editLetter: 'Edit Surat Natal',
+                frameHorizontal: 'Horizontal',
+                framePortrait: 'Potret',
+                orientationHorizontal: 'Horizontal (Lanskap 4:3)',
+                orientationPortrait: 'Potret (Vertikal 3:4)',
+                uploadPhoto: 'Unggah Foto',
+                editPlaque: 'Edit Plakat',
+                editPlaqueModalTitle: 'Edit Plakat Pameran',
+                deleteFrame: 'Hapus',
+                addFrame: '+ Tambah Bingkai',
+                previewVisitor: 'Pratinjau Pengunjung',
+                save: 'Simpan',
+                savePlaque: 'Simpan Plakat',
+                saveLetter: 'Simpan Surat',
+                cancel: 'Batal',
+                prev: 'Sblm',
+                next: 'Brkt',
+                labelTitle: 'Judul',
+                labelDate: 'Tanggal / Label',
+                labelOrientation: 'Orientasi Bingkai',
+                labelCaption: 'Keterangan',
+                labelLetterBody: 'Isi Surat',
+                labelSignature: 'Tanda Tangan',
+                cloudSubtitle: 'Sinkronisasi Multi-Perangkat Real-Time',
+                cloudTitle: 'Pengaturan Sinkronisasi Awan',
+                cloudDesc: 'Proyek Firebase Anda (museum-of-nita) sudah terhubung. Gunakan jendela ini hanya jika ingin mengganti ruang atau memeriksa konfigurasi.',
+                roomIdLabel: 'ID Ruang Museum',
+                configLabel: 'Konfigurasi Firebase (JSON atau Objek JS)',
+                useLocalOnly: 'Gunakan Lokal Saja',
+                connectSync: 'Hubungkan & Sinkronkan',
+                exhibitBadge: 'Pameran',
+                spotlightOf: 'dari',
+                wrongPin: 'Kode sandi salah. Silakan coba lagi.',
+                wrongCuratorPin: 'Kode sandi kurator salah.',
+                curatorUnlocked: 'Mode Kurator terbuka.',
+                returnedVisitor: 'Kembali ke Mode Pengunjung.',
+                frameAdded: 'Bingkai baru ditambahkan!',
+                frameRemoved: 'Pameran dihapus.',
+                plaqueSaved: 'Plakat & bingkai tersimpan!',
+                letterSaved: 'Surat Natal tersimpan & tersinkron!',
+                photoCompressing: 'Mengompres & menyimpan foto...',
+                photoUpdated: 'Foto diperbarui & tersinkron!',
+                photoError: 'Tidak dapat memproses gambar tersebut.',
+                localOnlyToast: 'Beralih ke mode Lokal Saja.',
+                langChangedId: 'Bahasa diubah ke Indonesia.',
+                langChangedEn: 'Language switched to English.',
+                snowOn: '❄ Aktif',
+                snowOff: '❄ Mati'
+            }
+        };
 
-        // Local Storage
-        function loadState() {
+        function getLang() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state.exhibits = Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0
-                        ? parsed.exhibits.map(normalizeExhibit)
-                        : DEFAULT_EXHIBITS.map(normalizeExhibit);
-                    state.letter = parsed.letter ? { ...DEFAULT_LETTER, ...parsed.letter } : { ...DEFAULT_LETTER };
-                    state.curatorMode = false; // Always start in Visitor Mode on load
-                    return;
-                }
-            } catch (_) {}
-            state.exhibits = DEFAULT_EXHIBITS.map(normalizeExhibit);
-            state.letter = { ...DEFAULT_LETTER };
-            state.curatorMode = false;
-        }
-
-        function saveLocalCacheOnly() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    exhibits: state.exhibits,
-                    letter: state.letter,
-                    curatorMode: state.curatorMode
-                }));
+                return localStorage.getItem(LANG_STORAGE_KEY) === 'id' ? 'id' : 'en';
             } catch (_) {
-                showToast('Local cache full. Try smaller photos.', true);
+                return 'en';
             }
         }
 
-        function saveState() {
-            saveLocalCacheOnly();
-            if (cloudDb && cloudUser && !isApplyingRemoteSnapshot) {
-                pushStateToCloud();
-            }
+        function t(key) {
+            const lang = getLang();
+            return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
         }
 
-        // Image Compression (keeps Firestore doc compact)
-        function compressImageFile(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error('Could not read file'));
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onerror = () => reject(new Error('Invalid image'));
-                    img.onload = () => {
-                        const maxDim = 720;
-                        let { width, height } = img;
-                        if (width > maxDim || height > maxDim) {
-                            if (width > height) {
-                                height = Math.round((height * maxDim) / width);
-                                width = maxDim;
-                            } else {
-                                width = Math.round((width * maxDim) / height);
-                                height = maxDim;
-                            }
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.55));
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
+        function applyLanguageUI() {
+            const lang = getLang();
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.dataset.i18n;
+                if (key && I18N[lang] && I18N[lang][key]) {
+                    el.textContent = I18N[lang][key];
+                }
+            });
+
+            const addBtn = document.getElementById('add-exhibit-btn');
+            if (addBtn) addBtn.textContent = t('addFrame');
+
+            const previewBtn = document.getElementById('switch-visitor-inline');
+            if (previewBtn) previewBtn.textContent = t('previewVisitor');
+
+            const editLetterBtn = document.getElementById('edit-letter-btn');
+            if (editLetterBtn) editLetterBtn.textContent = t('editLetter');
+
+            const curatorTitle = document.getElementById('curator-pin-title');
+            if (curatorTitle) curatorTitle.textContent = t('curatorTitle');
+
+            const curatorPrompt = document.querySelector('#curator-pin-modal p');
+            if (curatorPrompt) curatorPrompt.textContent = t('curatorPrompt');
+
+            const cancelCuratorBtn = document.getElementById('cancel-curator-pin-btn');
+            if (cancelCuratorBtn) cancelCuratorBtn.textContent = t('cancel');
+
+            const unlockCuratorBtn = document.querySelector('#curator-pin-form button[type="submit"]');
+            if (unlockCuratorBtn) unlockCuratorBtn.textContent = t('unlock');
+
+            const togglePinBtn = document.getElementById('toggle-pin-visibility');
+            if (togglePinBtn) togglePinBtn.textContent = pinVisible ? t('hideDigits') : t('showDigits');
+
+            const snowLabel = document.getElementById('snow-label');
+            if (snowLabel) snowLabel.textContent = state.snowEnabled ? t('snowOn') : t('snowOff');
+
+            const cloudLabel = document.getElementById('cloud-label');
+            if (cloudLabel) {
+                if (cloudDb && cloudUser) cloudLabel.textContent = t('liveSync');
+                else cloudLabel.textContent = t('localOnly');
+            }
+
+            document.querySelectorAll('#lang-toggle [data-lang]').forEach((btn) => {
+                const active = btn.dataset.lang === lang;
+                btn.classList.toggle('bg-forest', active);
+                btn.classList.toggle('text-ivory', active);
             });
         }
 
-        // Render Gallery
+        // Render Gallery (preserves Curator-editable title, date, caption, image)
         function renderExhibits() {
             const grid = document.getElementById('gallery-grid');
             grid.innerHTML = '';
@@ -739,7 +908,7 @@
                 const ex = normalizeExhibit(rawEx);
                 const isPortrait = ex.orientation === 'portrait';
                 const aspectClass = isPortrait ? 'aspect-[3/4] max-w-[320px] mx-auto' : 'aspect-[4/3] w-full';
-                const orientationLabel = isPortrait ? 'Portrait' : 'Horizontal';
+                const orientationLabel = isPortrait ? t('framePortrait') : t('frameHorizontal');
 
                 const card = document.createElement('article');
                 card.className = 'flex flex-col fade-up visible';
@@ -750,15 +919,15 @@
                         </div>
                     </div>
                     <div class="mt-4 px-2 text-center">
-                        <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Exhibit ${String(idx + 1).padStart(2, '0')}${ex.date ? ' · ' + ex.date : ''}</p>
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">${t('exhibitBadge')} ${String(idx + 1).padStart(2, '0')}${ex.date ? ' · ' + ex.date : ''}</p>
                         <h3 class="font-serif text-2xl font-semibold text-forest mt-0.5">${ex.title}</h3>
                         <p class="text-xs sm:text-sm text-charcoal/75 mt-1 leading-relaxed">${ex.caption || ''}</p>
                         ${state.curatorMode ? `
                             <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-                                <button type="button" data-upload-id="${ex.id}" class="px-3 py-1 rounded-full bg-forest text-ivory text-[11px] font-medium hover:bg-forest-light">Upload Photo</button>
-                                <button type="button" data-orientation-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/60 bg-cream/80 text-forest text-[11px] font-medium hover:bg-brass/20" title="Switch frame between Horizontal and Portrait">Frame: ${orientationLabel}</button>
-                                <button type="button" data-edit-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/50 text-forest text-[11px] font-medium hover:bg-cream">Edit Plaque</button>
-                                ${state.exhibits.length > 1 ? `<button type="button" data-delete-id="${ex.id}" class="px-3 py-1 rounded-full border border-burgundy/40 text-burgundy text-[11px] font-medium hover:bg-burgundy/10">Delete</button>` : ''}
+                                <button type="button" data-upload-id="${ex.id}" class="px-3 py-1 rounded-full bg-forest text-ivory text-[11px] font-medium hover:bg-forest-light">${t('uploadPhoto')}</button>
+                                <button type="button" data-orientation-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/60 bg-cream/80 text-forest text-[11px] font-medium hover:bg-brass/20" title="Switch frame between Horizontal and Portrait">${t('frameHorizontal') === orientationLabel ? t('frameHorizontal') : t('framePortrait')}: ${orientationLabel}</button>
+                                <button type="button" data-edit-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/50 text-forest text-[11px] font-medium hover:bg-cream">${t('editPlaque')}</button>
+                                ${state.exhibits.length > 1 ? `<button type="button" data-delete-id="${ex.id}" class="px-3 py-1 rounded-full border border-burgundy/40 text-burgundy text-[11px] font-medium hover:bg-burgundy/10">${t('deleteFrame')}</button>` : ''}
                             </div>
                         ` : ''}
                     </div>
@@ -785,7 +954,7 @@
                     ex.orientation = ex.orientation === 'portrait' ? 'horizontal' : 'portrait';
                     saveState();
                     renderExhibits();
-                    showToast(`Frame set to ${ex.orientation === 'portrait' ? 'Portrait' : 'Horizontal'}.`);
+                    showToast(t('plaqueSaved'));
                 });
             });
             grid.querySelectorAll('[data-edit-id]').forEach(btn => {
@@ -800,7 +969,7 @@
                     state.exhibits = state.exhibits.filter(item => item.id !== btn.dataset.deleteId);
                     saveState();
                     renderExhibits();
-                    showToast('Exhibit removed.');
+                    showToast(t('frameRemoved'));
                 });
             });
         }
@@ -821,6 +990,7 @@
                 banner.classList.add('hidden');
                 letterCtrl.classList.add('hidden');
             }
+            applyLanguageUI();
             renderExhibits();
         }
 
@@ -830,17 +1000,17 @@
             e.target.value = '';
             if (!file || !pendingUploadExhibitId) return;
             try {
-                showToast('Compressing & saving photo...');
+                showToast(t('photoCompressing'));
                 const dataUrl = await compressImageFile(file);
                 const ex = state.exhibits.find(item => item.id === pendingUploadExhibitId);
                 if (ex) {
                     ex.image = dataUrl;
                     saveState();
                     renderExhibits();
-                    showToast('Photo updated & synced!');
+                    showToast(t('photoUpdated'));
                 }
             } catch (_) {
-                showToast('Could not process that image.', true);
+                showToast(t('photoError'), true);
             } finally {
                 pendingUploadExhibitId = null;
             }
@@ -853,7 +1023,7 @@
             currentSpotlightIndex = (index + state.exhibits.length) % state.exhibits.length;
             const ex = normalizeExhibit(state.exhibits[currentSpotlightIndex]);
             document.getElementById('spotlight-img').src = ex.image;
-            document.getElementById('spotlight-num').textContent = `Exhibit ${String(currentSpotlightIndex + 1).padStart(2, '0')} of ${state.exhibits.length}${ex.date ? ' · ' + ex.date : ''}`;
+            document.getElementById('spotlight-num').textContent = `${t('exhibitBadge')} ${String(currentSpotlightIndex + 1).padStart(2, '0')} ${t('spotlightOf')} ${state.exhibits.length}${ex.date ? ' · ' + ex.date : ''}`;
             document.getElementById('spotlight-title').textContent = ex.title;
             document.getElementById('spotlight-caption').textContent = ex.caption || '';
             spotlightModal.classList.remove('modal-hidden');
@@ -890,7 +1060,7 @@
                 ex.caption = document.getElementById('edit-exhibit-caption').value.trim();
                 saveState();
                 renderExhibits();
-                showToast('Plaque & frame saved!');
+                showToast(t('plaqueSaved'));
             }
             editExhibitModal.classList.add('modal-hidden');
         });
@@ -926,7 +1096,23 @@
             saveState();
             renderLetter();
             closeEditLetterModal();
-            showToast('Christmas letter saved & synced!');
+            showToast(t('letterSaved'));
+        });
+
+        // Add Exhibit Frame
+        document.getElementById('add-exhibit-btn').addEventListener('click', () => {
+            const newId = 'ex-' + Date.now();
+            state.exhibits.push({
+                id: newId,
+                title: 'New Memory',
+                date: 'New Chapter',
+                orientation: 'horizontal',
+                caption: 'Click Edit Plaque, toggle Frame orientation, or Upload Photo in Curator Mode.',
+                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
+            });
+            saveState();
+            renderExhibits();
+            showToast(t('frameAdded'));
         });
 
         // Add Exhibit Frame
@@ -965,7 +1151,7 @@
                 state.curatorMode = false;
                 saveLocalCacheOnly();
                 updateModeUI();
-                showToast('Returned to Visitor Mode.');
+                showToast(t('returnedVisitor'));
             } else {
                 openCuratorPinModal();
             }
@@ -981,10 +1167,10 @@
                 state.curatorMode = true;
                 saveLocalCacheOnly();
                 updateModeUI();
-                showToast('Curator Mode unlocked.');
+                showToast(t('curatorUnlocked'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
-                curatorPinError.textContent = 'Incorrect curator passcode.';
+                curatorPinError.textContent = t('wrongCuratorPin');
                 curatorPinInput.value = '';
                 curatorPinInput.focus();
             }
@@ -1060,7 +1246,7 @@
                 pinError.textContent = '';
                 unlockMuseum();
             } else {
-                pinError.textContent = 'Incorrect passcode. Please try again.';
+                pinError.textContent = t('wrongPin');
                 pinContainer.classList.remove('animate-shake');
                 void pinContainer.offsetWidth;
                 pinContainer.classList.add('animate-shake');
@@ -1088,7 +1274,7 @@
         document.getElementById('toggle-pin-visibility').addEventListener('click', (e) => {
             pinVisible = !pinVisible;
             pinInputs.forEach(inp => inp.type = pinVisible ? 'text' : 'password');
-            e.target.textContent = pinVisible ? 'Hide Digits' : 'Show Digits';
+            e.target.textContent = pinVisible ? t('hideDigits') : t('showDigits');
         });
         document.getElementById('clear-pin-btn').addEventListener('click', clearPinInputs);
         document.getElementById('lock-museum-btn').addEventListener('click', showLockScreen);
@@ -1131,13 +1317,23 @@
         window.addEventListener('resize', resizeCanvas);
         document.getElementById('snow-toggle-btn').addEventListener('click', () => {
             state.snowEnabled = !state.snowEnabled;
-            document.getElementById('snow-label').textContent = state.snowEnabled ? '❄ On' : '❄ Off';
+            document.getElementById('snow-label').textContent = state.snowEnabled ? t('snowOn') : t('snowOff');
+        });
+
+        document.querySelectorAll('#lang-toggle [data-lang]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                try { localStorage.setItem(LANG_STORAGE_KEY, btn.dataset.lang); } catch (_) {}
+                applyLanguageUI();
+                renderExhibits();
+                showToast(btn.dataset.lang === 'id' ? t('langChangedId') : t('langChangedEn'));
+            });
         });
 
         // Boot App
         window.addEventListener('load', () => {
             loadState();
             updateModeUI();
+            applyLanguageUI();
             renderLetter();
             initSnow();
             drawSnow();
