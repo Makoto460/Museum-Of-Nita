@@ -1,0 +1,408 @@
+<!-- ... existing code ... -->
+            <!-- Lock Museum Button -->
+            <button id="lock-museum-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1" title="Re-lock the museum">
+                <svg class="w-3.5 h-3.5 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                </svg>
+                <span class="hidden sm:inline">Lock Museum</span>
+            </button>
+
+            <!-- Cloud Sync Status / Setup Button -->
+            <button id="cloud-status-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1.5" title="Configure or inspect real-time Cloud Sync">
+                <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
+                <span id="cloud-label" class="hidden md:inline">Local Only</span>
+            </button>
+
+            <!-- Snow Toggle Button -->
+<!-- ... existing code ... -->
+        <!-- Curator Mode Banner Tip -->
+        <div id="curator-banner" class="hidden mb-8 p-4 rounded-xl bg-forest text-ivory border border-brass/40 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-brass/20 text-brass-light shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
+                    <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos into any frame and personalize each plaque. Connect Cloud Sync in the header so Nita sees your uploads on WhatsApp. Note: this client-side PIN lock deters casual taps rather than providing server-side security.</p>
+                </div>
+            </div>
+            <button id="switch-visitor-inline" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-ivory text-forest text-xs font-semibold hover:bg-brass-light transition">
+                Preview as Visitor
+            </button>
+        </div>
+<!-- ... existing code ... -->
+    <!-- SHARE & SAVE GUIDE MODAL -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+<!-- ... existing code ... -->
+    </div>
+
+    <!-- FIREBASE CLOUD SYNC SETUP MODAL -->
+    <div id="cloud-setup-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-setup-title">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Real-Time Multi-Device Sync</p>
+                    <h3 id="cloud-setup-title" class="font-serif text-xl font-semibold text-forest">Cloud Sync Setup</h3>
+                </div>
+                <button id="close-cloud-modal-btn" type="button" class="p-1.5 rounded-full hover:bg-cream text-charcoal/60">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-charcoal/85 leading-relaxed mb-4">
+                <p>
+                    GitHub Pages is static, so without Cloud Sync, uploads stay only on one phone&rsquo;s browser. Paste your <strong>Firebase Web Config</strong> below (or JSON) to sync exhibits, photos, and the Christmas letter live with Nita.
+                </p>
+                <ol class="list-decimal list-inside space-y-1 text-xs text-charcoal/75 bg-cream/70 p-3 rounded-xl border border-brass/30">
+                    <li>Create a free Firebase project &rarr; <strong>Firestore Database</strong> &rarr; Create in test/shared mode.</li>
+                    <li>Project Settings &rarr; Your apps &rarr; Web app &rarr; copy <code class="bg-white px-1 rounded">firebaseConfig</code>.</li>
+                    <li>Paste it below and tap <strong>Connect &amp; Sync</strong>.</li>
+                </ol>
+            </div>
+
+            <form id="cloud-config-form" class="space-y-3">
+                <div>
+                    <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Museum Room ID</label>
+                    <input type="text" id="cloud-room-id" value="nita-christmas-2026" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs sm:text-sm">
+                </div>
+                <div>
+                    <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Firebase Config (JSON or JS Object)</label>
+                    <textarea id="cloud-config-json" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
+                </div>
+                <p id="cloud-modal-feedback" class="text-xs text-burgundy min-h-[18px]"></p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button id="disconnect-cloud-btn" type="button" class="px-3.5 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10">Use Local Only</button>
+                    <div class="flex gap-2">
+                        <button id="cancel-cloud-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Connect &amp; Sync</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- RESET CONFIRMATION MODAL (No confirm() used) -->
+<!-- ... existing code ... -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const STORAGE_KEY = 'museum_of_us_nita_v1';
+        const CLOUD_CFG_KEY = 'museum_of_us_firebase_cfg_v1';
+        const REQUIRED_PIN = '220508';
+        const UNLOCK_SESSION_KEY = 'museum_of_us_unlocked_v1';
+        const DEFAULT_ROOM_ID = 'nita-christmas-2026';
+
+        // Built-in Firebase Web Config for zero-setup cross-device sync
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAhIlGtyFUktpB8CuzIEZn_ys0zKAAylnc",
+            authDomain: "museum-of-nita.firebaseapp.com",
+            projectId: "museum-of-nita",
+            storageBucket: "museum-of-nita.firebasestorage.app",
+            messagingSenderId: "298464980795",
+            appId: "1:298464980795:web:c55f0bc3b35348bf6dd11e"
+        };
+
+        // Starter romantic exhibits
+        const DEFAULT_EXHIBITS = [
+// ... existing code ...
+            // App State
+            let state = {
+                exhibits: [],
+                letter: { ...DEFAULT_LETTER },
+                curatorMode: true,
+                snowEnabled: true
+            };
+
+            let pendingUploadExhibitId = null;
+            let currentSpotlightIndex = 0;
+
+            // Cloud Sync Runtime State
+            let cloudConfig = null;
+            let cloudRoomId = DEFAULT_ROOM_ID;
+            let cloudDb = null;
+            let cloudUser = null;
+            let cloudUnsubscribe = null;
+            let isApplyingRemoteSnapshot = false;
+            let cloudStatus = 'local'; // 'local' | 'connecting' | 'synced' | 'error'
+
+            function updateCloudStatusUI(status, detailText = '') {
+                cloudStatus = status;
+                const dot = document.getElementById('cloud-dot');
+                const label = document.getElementById('cloud-label');
+                const note = document.getElementById('curator-sync-note');
+
+                if (status === 'synced') {
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                    label.textContent = 'Live Sync';
+                    if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, plaque, and letter update syncs with Nita.`;
+                } else if (status === 'connecting') {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
+                    label.textContent = 'Syncing...';
+                } else if (status === 'error') {
+                    dot.className = 'w-2 h-2 rounded-full bg-burgundy';
+                    label.textContent = 'Sync Error';
+                    if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache—tap Sync Error to check config.';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-brass-dark';
+                    label.textContent = 'Local Only';
+                    if (note) note.textContent = 'Upload your own photos into any frame and personalize each plaque. Tap "Local Only" in the header to enable real-time Cloud Sync for WhatsApp.';
+                }
+            }
+
+            function parseFirebaseConfigInput(rawText) {
+                const trimmed = (rawText || '').trim();
+                if (!trimmed) return null;
+                // Support pasting `const firebaseConfig = { ... };`
+                const objectMatch = trimmed.match(/\{[\s\S]*\}/);
+                const candidate = objectMatch ? objectMatch[0] : trimmed;
+                try {
+                    return JSON.parse(candidate);
+                } catch (_) {
+                    // Convert JS-like unquoted keys to JSON safely
+                    const jsonified = candidate
+                        .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
+                        .replace(/'/g, '"')
+                        .replace(/,\s*}/g, '}');
+                    return JSON.parse(jsonified);
+                }
+            }
+
+            function loadSavedCloudConfig() {
+                // Environment-injected config takes priority if present
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    try {
+                        const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                        const envRoom = typeof __app_id !== 'undefined' && __app_id ? String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_') : DEFAULT_ROOM_ID;
+                        return { config: envCfg, roomId: envRoom };
+                    } catch (_) {}
+                }
+                try {
+                    const raw = localStorage.getItem(CLOUD_CFG_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.config && parsed.config.apiKey && parsed.config.projectId) {
+                            return { config: parsed.config, roomId: parsed.roomId || DEFAULT_ROOM_ID };
+                        }
+                    }
+                } catch (_) {}
+                // Fall back to the baked-in Firebase config so Nita syncs automatically
+                if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
+                    return { config: DEFAULT_FIREBASE_CONFIG, roomId: DEFAULT_ROOM_ID };
+                }
+                return null;
+            }
+
+            function getMuseumDocRef() {
+                // Shared room document so all authenticated visitors (you & Nita) sync the same gallery
+                return doc(cloudDb, 'museums', cloudRoomId);
+            }
+
+            async function connectCloudSync(config, roomId = DEFAULT_ROOM_ID) {
+                if (!config || !config.apiKey || !config.projectId) {
+                    updateCloudStatusUI('error', 'Missing apiKey or projectId in Firebase config.');
+                    return false;
+                }
+                if (cloudUnsubscribe) {
+                    cloudUnsubscribe();
+                    cloudUnsubscribe = null;
+                }
+
+                updateCloudStatusUI('connecting');
+                cloudConfig = config;
+                cloudRoomId = (roomId || DEFAULT_ROOM_ID).trim().replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_ROOM_ID;
+
+                try {
+                    const appName = `museum-${cloudRoomId}-${config.projectId}`;
+                    const app = initializeApp(config, appName);
+                    const auth = getAuth(app);
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    cloudUser = auth.currentUser;
+                    if (!cloudUser) throw new Error('Authentication failed');
+
+                    cloudDb = getFirestore(app);
+                    const museumRef = getMuseumDocRef();
+
+                    cloudUnsubscribe = onSnapshot(
+                        museumRef,
+                        (snapshot) => {
+                            updateCloudStatusUI('synced');
+                            if (!snapshot.exists()) {
+                                // Seed initial gallery if room is empty
+                                pushStateToCloud();
+                                return;
+                            }
+                            const data = snapshot.data() || {};
+                            let remoteExhibits = state.exhibits;
+                            if (typeof data.exhibitsJson === 'string') {
+                                try { remoteExhibits = JSON.parse(data.exhibitsJson); } catch (_) {}
+                            } else if (Array.isArray(data.exhibits)) {
+                                remoteExhibits = data.exhibits;
+                            }
+
+                            isApplyingRemoteSnapshot = true;
+                            if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
+                                state.exhibits = remoteExhibits;
+                            }
+                            if (data.letter && typeof data.letter === 'object') {
+                                state.letter = { ...DEFAULT_LETTER, ...data.letter };
+                            }
+                            saveLocalCacheOnly();
+                            renderExhibits();
+                            renderLetter();
+                            isApplyingRemoteSnapshot = false;
+                        },
+                        (err) => {
+                            console.error('Firestore listener error:', err);
+                            updateCloudStatusUI('error', 'Firestore read blocked. Check Firestore rules or config.');
+                        }
+                    );
+
+                    try {
+                        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ config: cloudConfig, roomId: cloudRoomId }));
+                    } catch (_) {}
+
+                    return true;
+                } catch (err) {
+                    console.error('Cloud sync connection failed:', err);
+                    updateCloudStatusUI('error', err.message || 'Could not connect to Firebase.');
+                    return false;
+                }
+            }
+
+            async function pushStateToCloud() {
+                if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
+                try {
+                    const museumRef = getMuseumDocRef();
+                    // Serialize nested exhibits array safely for Firestore
+                    await setDoc(museumRef, {
+                        exhibitsJson: JSON.stringify(state.exhibits),
+                        letter: { ...state.letter },
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                    updateCloudStatusUI('synced');
+                } catch (err) {
+                    console.error('Failed to push museum update to cloud:', err);
+                    updateCloudStatusUI('error', 'Could not save to Cloud Sync (check photo size or rules).');
+                }
+            }
+
+            function disconnectCloudSync() {
+                if (cloudUnsubscribe) {
+                    cloudUnsubscribe();
+                    cloudUnsubscribe = null;
+                }
+                cloudDb = null;
+                cloudUser = null;
+                cloudConfig = null;
+                try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (_) {}
+                updateCloudStatusUI('local');
+                showToast('Switched to Local Only mode.');
+            }
+// ... existing code ...
+            function saveLocalCacheOnly() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        exhibits: state.exhibits,
+                        letter: state.letter,
+                        curatorMode: state.curatorMode
+                    }));
+                } catch (e) {
+                    console.error('Storage quota exceeded:', e);
+                    showToast('Local cache full! Try using fewer or smaller photos.', true);
+                }
+            }
+
+            // Save locally AND push to Firebase Firestore when connected
+            function saveState() {
+                saveLocalCacheOnly();
+                if (cloudDb && cloudUser && !isApplyingRemoteSnapshot) {
+                    pushStateToCloud();
+                }
+            }
+// ... existing code ...
+            // Cloud Sync Setup Modal wiring
+            const cloudModal = document.getElementById('cloud-setup-modal');
+            const cloudFeedback = document.getElementById('cloud-modal-feedback');
+
+            function openCloudModal() {
+                cloudFeedback.textContent = '';
+                document.getElementById('cloud-room-id').value = cloudRoomId || DEFAULT_ROOM_ID;
+                document.getElementById('cloud-config-json').value = cloudConfig ? JSON.stringify(cloudConfig, null, 2) : '';
+                cloudModal.classList.remove('hidden');
+            }
+            function closeCloudModal() { cloudModal.classList.add('hidden'); }
+
+            document.getElementById('cloud-status-btn').addEventListener('click', openCloudModal);
+            document.getElementById('close-cloud-modal-btn').addEventListener('click', closeCloudModal);
+            document.getElementById('cancel-cloud-btn').addEventListener('click', closeCloudModal);
+            document.getElementById('disconnect-cloud-btn').addEventListener('click', () => {
+                disconnectCloudSync();
+                closeCloudModal();
+            });
+
+            document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                cloudFeedback.textContent = '';
+                const roomVal = document.getElementById('cloud-room-id').value.trim() || DEFAULT_ROOM_ID;
+                let parsedCfg = null;
+                try {
+                    parsedCfg = parseFirebaseConfigInput(document.getElementById('cloud-config-json').value);
+                } catch (_) {
+                    cloudFeedback.textContent = 'Invalid JSON / Firebase config format.';
+                    return;
+                }
+                if (!parsedCfg || !parsedCfg.apiKey || !parsedCfg.projectId) {
+                    cloudFeedback.textContent = 'Please include at least apiKey and projectId.';
+                    return;
+                }
+                cloudFeedback.textContent = 'Connecting to Cloud Sync...';
+                const ok = await connectCloudSync(parsedCfg, roomVal);
+                if (ok) {
+                    closeCloudModal();
+                    showToast('Live Cloud Sync connected!');
+                } else {
+                    cloudFeedback.textContent = 'Connection failed. Check your Firebase project settings.';
+                }
+            });
+
+            // Boot app on load
+            window.addEventListener('load', () => {
+                loadState();
+                updateModeUI();
+                updateCloudStatusUI('local');
+                renderExhibits();
+                renderLetter();
+                document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+                initSnow();
+                drawSnow();
+
+                const savedCloud = loadSavedCloudConfig();
+                if (savedCloud) {
+                    connectCloudSync(savedCloud.config, savedCloud.roomId);
+                }
+
+                let alreadyUnlocked = false;
+                try {
+                    alreadyUnlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1';
+                } catch (e) {}
+
+                if (alreadyUnlocked) {
+                    unlockMuseum(false);
+                } else {
+                    showLockScreen(false);
+                }
+            });
+    </script>
+</body>
+</html>
