@@ -166,7 +166,7 @@
                     </button>
 
                     <!-- Cloud Sync Status / Setup Button -->
-                    <button id="cloud-status-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1.5" title="Configure or inspect real-time Cloud Sync">
+                    <button id="cloud-status-btn" type="button" disabled aria-disabled="true" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest cursor-default select-none text-xs font-medium flex items-center gap-1.5" title="Cloud Sync is locked">
                         <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
                         <span id="cloud-label" class="hidden md:inline">Local Only</span>
                     </button>
@@ -174,11 +174,6 @@
                     <!-- Snow Toggle Button -->
                     <button id="snow-toggle-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium" title="Toggle falling snow">
                         <span id="snow-label">❄ On</span>
-                    </button>
-
-                    <!-- Mode Toggle -->
-                    <button id="mode-toggle-btn" type="button" class="px-3 py-1.5 rounded-full bg-forest text-ivory hover:bg-forest-light transition text-xs font-semibold shadow-sm">
-                        Curator Mode
                     </button>
                 </div>
             </div>
@@ -238,8 +233,16 @@
 
         <!-- Footer -->
         <footer class="border-t border-brass/25 bg-cream/60 py-6 px-4 text-center">
-            <p class="font-serif text-base text-forest">Curated with love for Nita · Merry Christmas</p>
-            <p class="text-[11px] text-charcoal/55 mt-1">PIN-protected exhibit · Real-time Firebase sync enabled</p>
+            <div class="max-w-6xl mx-auto flex flex-col items-center justify-center gap-3">
+                <p class="font-serif text-base text-forest">Curated with love for Nita · Merry Christmas</p>
+                <!-- Discreet Curator Settings Gear Icon (Locked with 460546) -->
+                <button id="footer-settings-btn" type="button" class="p-2 rounded-full text-charcoal/40 hover:text-forest hover:bg-brass/15 transition" title="Curator Settings" aria-label="Curator Settings">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
         </footer>
     </div>
 
@@ -344,17 +347,17 @@
                     <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Museum Room ID</label>
                     <input type="text" id="cloud-room-id" value="nita-christmas-2026" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs sm:text-sm">
                 </div>
-                <div>
-                    <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Firebase Config (JSON or JS Object)</label>
-                    <textarea id="cloud-config-json" rows="6" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
-                </div>
-                <p id="cloud-modal-feedback" class="text-xs text-burgundy min-h-[18px]"></p>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <button id="disconnect-cloud-btn" type="button" class="px-3.5 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10">Use Local Only</button>
-                    <div class="flex gap-2">
-                        <button id="cancel-cloud-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
-                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Connect &amp; Sync</button>
-                    </div>
+    <!-- CURATOR ACCESS PIN MODAL (Passcode: 460546) -->
+    <div id="curator-pin-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="curator-pin-title">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <h3 id="curator-pin-title" class="font-serif text-2xl font-semibold text-forest mb-1">Curator Access</h3>
+            <p class="text-xs text-charcoal/70 mb-4">Enter the curator passcode to edit exhibits or settings.</p>
+            <form id="curator-pin-form" class="space-y-3">
+                <input type="password" inputmode="numeric" id="curator-pin-input" maxlength="6" placeholder="••••••" autocomplete="off" class="w-full px-4 py-2.5 text-center tracking-[0.4em] text-lg font-semibold rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none">
+                <p id="curator-pin-error" class="text-xs text-burgundy min-h-[16px]"></p>
+                <div class="flex justify-center gap-2 pt-1">
+                    <button id="cancel-curator-pin-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Unlock</button>
                 </div>
             </form>
         </div>
@@ -372,6 +375,7 @@
         const STORAGE_KEY = 'museum_of_us_nita_v1';
         const CLOUD_CFG_KEY = 'museum_of_us_firebase_cfg_v1';
         const REQUIRED_PIN = '220508';
+        const CURATOR_PIN = '460546';
         const UNLOCK_SESSION_KEY = 'museum_of_us_unlocked_v1';
         const DEFAULT_ROOM_ID = 'nita-christmas-2026';
 
@@ -623,9 +627,14 @@
                     const parsed = JSON.parse(raw);
                     state.exhibits = Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0 ? parsed.exhibits : DEFAULT_EXHIBITS.map(e => ({ ...e }));
                     state.letter = parsed.letter ? { ...DEFAULT_LETTER, ...parsed.letter } : { ...DEFAULT_LETTER };
-                    state.curatorMode = Boolean(parsed.curatorMode);
+                    state.curatorMode = false; // Always start in Visitor Mode on load
                     return;
                 }
+            } catch (_) {}
+            state.exhibits = DEFAULT_EXHIBITS.map(e => ({ ...e }));
+            state.letter = { ...DEFAULT_LETTER };
+            state.curatorMode = false;
+        }
             } catch (_) {}
             state.exhibits = DEFAULT_EXHIBITS.map(e => ({ ...e }));
             state.letter = { ...DEFAULT_LETTER };
@@ -659,7 +668,7 @@
                     const img = new Image();
                     img.onerror = () => reject(new Error('Invalid image'));
                     img.onload = () => {
-                        const maxDim = 900;
+                        const maxDim = 720;
                         let { width, height } = img;
                         if (width > maxDim || height > maxDim) {
                             if (width > height) {
@@ -675,7 +684,7 @@
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.68));
+                        resolve(canvas.toDataURL('image/jpeg', 0.55));
                     };
                     img.src = ev.target.result;
                 };
@@ -747,15 +756,12 @@
         }
 
         function updateModeUI() {
-            const btn = document.getElementById('mode-toggle-btn');
             const banner = document.getElementById('curator-banner');
             const letterCtrl = document.getElementById('letter-edit-controls');
             if (state.curatorMode) {
-                btn.textContent = 'Visitor Mode';
                 banner.classList.remove('hidden');
                 letterCtrl.classList.remove('hidden');
             } else {
-                btn.textContent = 'Curator Mode';
                 banner.classList.add('hidden');
                 letterCtrl.classList.add('hidden');
             }
@@ -833,60 +839,60 @@
         document.getElementById('add-exhibit-btn').addEventListener('click', () => {
             const newId = 'ex-' + Date.now();
             state.exhibits.push({
-                id: newId,
-                title: 'New Memory',
-                date: 'Christmas 2026',
-                caption: 'Tap Upload Photo to add a new picture to this frame.',
-                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=New+Frame'
-            });
-            saveState();
-            renderExhibits();
-            showToast('New frame added!');
-        });
+        // Footer Settings Icon -> Curator PIN Modal (460546)
+        const curatorPinModal = document.getElementById('curator-pin-modal');
+        const curatorPinInput = document.getElementById('curator-pin-input');
+        const curatorPinError = document.getElementById('curator-pin-error');
 
-        // Edit Letter Modal
-        const editLetterModal = document.getElementById('edit-letter-modal');
-        document.getElementById('edit-letter-btn').addEventListener('click', () => {
-            document.getElementById('letter-title-input').value = state.letter.title;
-            document.getElementById('letter-body-input').value = state.letter.body;
-            document.getElementById('letter-signature-input').value = state.letter.signature;
-            editLetterModal.classList.remove('modal-hidden');
+        function openCuratorPinModal() {
+            curatorPinError.textContent = '';
+            curatorPinInput.value = '';
+            curatorPinModal.classList.remove('modal-hidden');
+            setTimeout(() => curatorPinInput.focus(), 100);
+        }
+        function closeCuratorPinModal() {
+            curatorPinModal.classList.add('modal-hidden');
+        }
+
+        document.getElementById('footer-settings-btn').addEventListener('click', () => {
+            if (state.curatorMode) {
+                state.curatorMode = false;
+                saveLocalCacheOnly();
+                updateModeUI();
+                showToast('Returned to Visitor Mode.');
+            } else {
+                openCuratorPinModal();
+            }
         });
-        document.getElementById('cancel-edit-letter-btn').addEventListener('click', () => editLetterModal.classList.add('modal-hidden'));
-        document.getElementById('edit-letter-form').addEventListener('submit', (e) => {
+        document.getElementById('cancel-curator-pin-btn').addEventListener('click', closeCuratorPinModal);
+        curatorPinModal.addEventListener('click', (e) => {
+            if (e.target === curatorPinModal) closeCuratorPinModal();
+        });
+        document.getElementById('curator-pin-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            state.letter = {
-                title: document.getElementById('letter-title-input').value.trim(),
-                body: document.getElementById('letter-body-input').value,
-                signature: document.getElementById('letter-signature-input').value.trim()
-            };
-            saveState();
-            renderLetter();
-            editLetterModal.classList.add('modal-hidden');
-            showToast('Letter updated!');
+            if (curatorPinInput.value.trim() === CURATOR_PIN) {
+                closeCuratorPinModal();
+                state.curatorMode = true;
+                saveLocalCacheOnly();
+                updateModeUI();
+                showToast('Curator Mode unlocked.');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                curatorPinError.textContent = 'Incorrect curator passcode.';
+                curatorPinInput.value = '';
+                curatorPinInput.focus();
+            }
         });
 
-        // Mode Toggle Buttons
-        document.getElementById('mode-toggle-btn').addEventListener('click', () => {
-            state.curatorMode = !state.curatorMode;
-            saveLocalCacheOnly();
-            updateModeUI();
-        });
         document.getElementById('switch-visitor-inline').addEventListener('click', () => {
             state.curatorMode = false;
             saveLocalCacheOnly();
             updateModeUI();
         });
 
-        // Cloud Setup Modal Wiring
+        // Cloud Setup Modal Wiring (locked from header pill)
         const cloudModal = document.getElementById('cloud-setup-modal');
         const cloudFeedback = document.getElementById('cloud-modal-feedback');
-        document.getElementById('cloud-status-btn').addEventListener('click', () => {
-            cloudFeedback.textContent = '';
-            document.getElementById('cloud-room-id').value = cloudRoomId || DEFAULT_ROOM_ID;
-            document.getElementById('cloud-config-json').value = cloudConfig ? JSON.stringify(cloudConfig, null, 2) : JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-            cloudModal.classList.remove('modal-hidden');
-        });
         const closeCloudModal = () => cloudModal.classList.add('modal-hidden');
         document.getElementById('close-cloud-modal-btn').addEventListener('click', closeCloudModal);
         document.getElementById('cancel-cloud-btn').addEventListener('click', closeCloudModal);
