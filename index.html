@@ -1,46 +1,329 @@
-<!-- ... existing code ... -->
-            <!-- Lock Museum Button -->
-            <button id="lock-museum-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1" title="Re-lock the museum">
-                <svg class="w-3.5 h-3.5 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Museum of Us — A Christmas Exhibit for Nita</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F2',
+                        cream: '#F2ECE1',
+                        forest: '#1B3529',
+                        'forest-light': '#284C3B',
+                        burgundy: '#6E222A',
+                        brass: '#B8944D',
+                        'brass-light': '#D9BE80',
+                        'brass-dark': '#8C6B2C',
+                        charcoal: '#2C2A29'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2A29;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .museum-frame {
+            background: linear-gradient(145deg, #D9BE80, #B8944D 45%, #8C6B2C);
+            padding: 10px;
+            border-radius: 0.75rem;
+            box-shadow:
+                0 12px 28px -8px rgba(27, 53, 41, 0.25),
+                inset 0 2px 4px rgba(255, 255, 255, 0.55),
+                inset 0 -2px 6px rgba(44, 42, 41, 0.35);
+        }
+        .museum-mat {
+            background-color: #FAF7F2;
+            padding: 10px;
+            border-radius: 0.375rem;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+        .pin-box {
+            width: 2.75rem;
+            height: 3.25rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 2px solid #B8944D;
+            border-radius: 0.5rem;
+            background: #FAF7F2;
+            color: #1B3529;
+            transition: all 0.2s ease;
+        }
+        .pin-box:focus {
+            outline: none;
+            border-color: #1B3529;
+            box-shadow: 0 0 0 3px rgba(27, 53, 41, 0.18);
+            transform: translateY(-1px);
+        }
+        @media (min-width: 640px) {
+            .pin-box {
+                width: 3.25rem;
+                height: 3.75rem;
+                font-size: 1.75rem;
+            }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+        }
+        .modal-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-ivory text-charcoal selection:bg-brass/30 selection:text-forest">
+
+    <!-- Gentle Falling Snow Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- PIN LOCK SCREEN -->
+    <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-forest via-forest-light to-forest text-ivory transition-opacity duration-500">
+        <div class="w-full max-w-md bg-ivory text-charcoal rounded-2xl p-6 sm:p-8 shadow-2xl border-2 border-brass/70 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest text-brass-light mb-4 shadow-md">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0110 0v4"/>
                 </svg>
-                <span class="hidden sm:inline">Lock Museum</span>
-            </button>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-1">Private Christmas Exhibit</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-2">The Museum of Us</h1>
+            <p class="text-xs sm:text-sm text-charcoal/70 mb-6">Enter the 6-digit passcode to unlock this exhibit for Nita.</p>
 
-            <!-- Cloud Sync Status / Setup Button -->
-            <button id="cloud-status-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1.5" title="Configure or inspect real-time Cloud Sync">
-                <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
-                <span id="cloud-label" class="hidden md:inline">Local Only</span>
-            </button>
+            <!-- 6 Individual Square PIN Boxes -->
+            <div id="pin-container" class="flex items-center justify-center gap-2 sm:gap-2.5 mb-4">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 1" data-idx="0">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 2" data-idx="1">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 3" data-idx="2">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 4" data-idx="3">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 5" data-idx="4">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="PIN digit 6" data-idx="5">
+            </div>
 
-            <!-- Snow Toggle Button -->
-<!-- ... existing code ... -->
-        <!-- Curator Mode Banner Tip -->
-        <div id="curator-banner" class="hidden mb-8 p-4 rounded-xl bg-forest text-ivory border border-brass/40 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-brass/20 text-brass-light shrink-0 mt-0.5">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                    </svg>
+            <p id="pin-error" class="text-xs text-burgundy font-medium min-h-[18px] mb-4"></p>
+
+            <div class="flex items-center justify-center gap-3">
+                <button id="toggle-pin-visibility" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream transition">Show Digits</button>
+                <button id="clear-pin-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-charcoal/70 hover:bg-cream transition">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MUSEUM APP -->
+    <div id="museum-app" class="relative z-10 min-h-screen flex flex-col">
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-brass/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold leading-none">Christmas Exhibit</p>
+                    <h2 class="font-serif text-lg sm:text-2xl font-semibold text-forest truncate">The Museum of Us</h2>
                 </div>
-                <div>
-                    <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
-                    <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos into any frame and personalize each plaque. Connect Cloud Sync in the header so Nita sees your uploads on WhatsApp. Note: this client-side PIN lock deters casual taps rather than providing server-side security.</p>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Lock Museum Button -->
+                    <button id="lock-museum-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1" title="Re-lock the museum">
+                        <svg class="w-3.5 h-3.5 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                        <span class="hidden sm:inline">Lock Museum</span>
+                    </button>
+
+                    <!-- Cloud Sync Status / Setup Button -->
+                    <button id="cloud-status-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1.5" title="Configure or inspect real-time Cloud Sync">
+                        <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
+                        <span id="cloud-label" class="hidden md:inline">Local Only</span>
+                    </button>
+
+                    <!-- Snow Toggle Button -->
+                    <button id="snow-toggle-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium" title="Toggle falling snow">
+                        <span id="snow-label">❄ On</span>
+                    </button>
+
+                    <!-- Mode Toggle -->
+                    <button id="mode-toggle-btn" type="button" class="px-3 py-1.5 rounded-full bg-forest text-ivory hover:bg-forest-light transition text-xs font-semibold shadow-sm">
+                        Curator Mode
+                    </button>
                 </div>
             </div>
-            <button id="switch-visitor-inline" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-ivory text-forest text-xs font-semibold hover:bg-brass-light transition">
-                Preview as Visitor
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <!-- Hero Section -->
+            <section class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-up">
+                <p class="text-xs uppercase tracking-[0.28em] text-burgundy font-semibold mb-2">Merry Christmas, Nita</p>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-forest leading-tight mb-4">
+                    A Quiet Gallery of Our Favorite Moments
+                </h1>
+                <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+                    Every frame holds a memory, a laugh, and a reason why my heart always chooses you. Tap any frame to step closer.
+                </p>
+            </section>
+
+            <!-- Curator Mode Banner Tip -->
+            <div id="curator-banner" class="hidden mb-8 p-4 rounded-xl bg-forest text-ivory border border-brass/40 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <div class="p-2 rounded-lg bg-brass/20 text-brass-light shrink-0 mt-0.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
+                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos into any frame and personalize each plaque. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="add-exhibit-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-brass text-ivory text-xs font-semibold hover:bg-brass-dark transition">+ Add Frame</button>
+                    <button id="switch-visitor-inline" type="button" class="px-3.5 py-1.5 rounded-full bg-ivory text-forest text-xs font-semibold hover:bg-brass-light transition">Preview as Visitor</button>
+                </div>
+            </div>
+
+            <!-- Exhibits Grid -->
+            <section id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 mb-16"></section>
+
+            <!-- Christmas Letter Section -->
+            <section class="max-w-3xl mx-auto fade-up">
+                <div class="museum-frame">
+                    <div class="bg-ivory rounded-lg p-6 sm:p-10 md:p-12 border border-brass/30 text-center">
+                        <p class="text-[11px] uppercase tracking-[0.25em] text-burgundy font-semibold mb-2">Final Wing · A Letter</p>
+                        <h3 id="letter-title" class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-6">For Jernita</h3>
+                        <div id="letter-body" class="text-sm sm:text-base text-charcoal/85 leading-relaxed whitespace-pre-line text-left sm:text-center max-w-xl mx-auto mb-8"></div>
+                        <p id="letter-signature" class="font-serif text-xl italic text-forest font-semibold"></p>
+
+                        <div id="letter-edit-controls" class="hidden mt-8 pt-6 border-t border-brass/30">
+                            <button id="edit-letter-btn" type="button" class="px-4 py-2 rounded-full border border-brass text-forest text-xs font-semibold hover:bg-cream transition">Edit Christmas Letter</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-brass/25 bg-cream/60 py-6 px-4 text-center">
+            <p class="font-serif text-base text-forest">Curated with love for Nita · Merry Christmas</p>
+            <p class="text-[11px] text-charcoal/55 mt-1">PIN-protected exhibit · Real-time Firebase sync enabled</p>
+        </footer>
+    </div>
+
+    <!-- Hidden File Input for Photo Uploads -->
+    <input id="photo-upload-input" type="file" accept="image/*" class="hidden">
+
+    <!-- SPOTLIGHT MODAL -->
+    <div id="spotlight-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-3xl bg-ivory rounded-2xl overflow-hidden shadow-2xl border border-brass/50">
+            <button id="close-spotlight-btn" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ivory/90 text-forest flex items-center justify-center shadow hover:bg-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
             </button>
+            <div class="bg-charcoal flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="spotlight-img" src="" alt="Exhibit photo" class="max-h-[65vh] w-auto object-contain">
+            </div>
+            <div class="p-5 sm:p-6 bg-ivory flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p id="spotlight-num" class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold mb-1"></p>
+                    <h4 id="spotlight-title" class="font-serif text-2xl font-semibold text-forest"></h4>
+                    <p id="spotlight-caption" class="text-xs sm:text-sm text-charcoal/75 mt-1"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="spotlight-prev-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/50 text-xs font-medium text-forest hover:bg-cream">Prev</button>
+                    <button id="spotlight-next-btn" type="button" class="px-3.5 py-2 rounded-full bg-forest text-xs font-medium text-ivory hover:bg-forest-light">Next</button>
+                </div>
+            </div>
         </div>
-<!-- ... existing code ... -->
-    <!-- SHARE & SAVE GUIDE MODAL -->
-    <div id="share-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-<!-- ... existing code ... -->
+    </div>
+
+    <!-- EDIT EXHIBIT PLAQUE MODAL -->
+    <div id="edit-exhibit-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="font-serif text-2xl font-semibold text-forest mb-4">Edit Exhibit Plaque</h3>
+            <form id="edit-exhibit-form" class="space-y-3">
+                <input type="hidden" id="edit-exhibit-id">
+                <div>
+                    <label for="edit-exhibit-title" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Title</label>
+                    <input type="text" id="edit-exhibit-title" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="edit-exhibit-date" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Date / Tag</label>
+                    <input type="text" id="edit-exhibit-date" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="edit-exhibit-caption" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Caption</label>
+                    <textarea id="edit-exhibit-caption" rows="3" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancel-edit-exhibit-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Save Plaque</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT LETTER MODAL -->
+    <div id="edit-letter-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 class="font-serif text-2xl font-semibold text-forest mb-4">Edit Christmas Letter</h3>
+            <form id="edit-letter-form" class="space-y-3">
+                <div>
+                    <label for="letter-title-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Title</label>
+                    <input type="text" id="letter-title-input" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="letter-body-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Letter Body</label>
+                    <textarea id="letter-body-input" rows="7" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
+                </div>
+                <div>
+                    <label for="letter-signature-input" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Signature</label>
+                    <input type="text" id="letter-signature-input" required class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancel-edit-letter-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Save Letter</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- FIREBASE CLOUD SYNC SETUP MODAL -->
-    <div id="cloud-setup-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-setup-title">
+    <div id="cloud-setup-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-setup-title">
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-3">
                 <div>
@@ -53,18 +336,9 @@
                     </svg>
                 </button>
             </div>
-
-            <div class="space-y-3 text-xs sm:text-sm text-charcoal/85 leading-relaxed mb-4">
-                <p>
-                    GitHub Pages is static, so without Cloud Sync, uploads stay only on one phone&rsquo;s browser. Paste your <strong>Firebase Web Config</strong> below (or JSON) to sync exhibits, photos, and the Christmas letter live with Nita.
-                </p>
-                <ol class="list-decimal list-inside space-y-1 text-xs text-charcoal/75 bg-cream/70 p-3 rounded-xl border border-brass/30">
-                    <li>Create a free Firebase project &rarr; <strong>Firestore Database</strong> &rarr; Create in test/shared mode.</li>
-                    <li>Project Settings &rarr; Your apps &rarr; Web app &rarr; copy <code class="bg-white px-1 rounded">firebaseConfig</code>.</li>
-                    <li>Paste it below and tap <strong>Connect &amp; Sync</strong>.</li>
-                </ol>
-            </div>
-
+            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-4">
+                Your Firebase project (<code class="bg-white px-1 rounded">museum-of-nita</code>) is already wired in. Use this modal only if you want to switch rooms or inspect the config.
+            </p>
             <form id="cloud-config-form" class="space-y-3">
                 <div>
                     <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Museum Room ID</label>
@@ -72,7 +346,7 @@
                 </div>
                 <div>
                     <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Firebase Config (JSON or JS Object)</label>
-                    <textarea id="cloud-config-json" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
+                    <textarea id="cloud-config-json" rows="6" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
                 </div>
                 <p id="cloud-modal-feedback" class="text-xs text-burgundy min-h-[18px]"></p>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -86,11 +360,13 @@
         </div>
     </div>
 
-    <!-- RESET CONFIRMATION MODAL (No confirm() used) -->
-<!-- ... existing code ... -->
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2.5 rounded-full bg-forest text-ivory text-xs font-medium shadow-xl border border-brass/50"></div>
+
+    <!-- APP LOGIC WITH FIREBASE CLOUD SYNC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const STORAGE_KEY = 'museum_of_us_nita_v1';
@@ -99,7 +375,7 @@
         const UNLOCK_SESSION_KEY = 'museum_of_us_unlocked_v1';
         const DEFAULT_ROOM_ID = 'nita-christmas-2026';
 
-        // Built-in Firebase Web Config for zero-setup cross-device sync
+        // Your Firebase Web Config (auto-connects for Nita)
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAhIlGtyFUktpB8CuzIEZn_ys0zKAAylnc",
             authDomain: "museum-of-nita.firebaseapp.com",
@@ -109,300 +385,665 @@
             appId: "1:298464980795:web:c55f0bc3b35348bf6dd11e"
         };
 
-        // Starter romantic exhibits
         const DEFAULT_EXHIBITS = [
-// ... existing code ...
-            // App State
-            let state = {
-                exhibits: [],
-                letter: { ...DEFAULT_LETTER },
-                curatorMode: true,
-                snowEnabled: true
-            };
-
-            let pendingUploadExhibitId = null;
-            let currentSpotlightIndex = 0;
-
-            // Cloud Sync Runtime State
-            let cloudConfig = null;
-            let cloudRoomId = DEFAULT_ROOM_ID;
-            let cloudDb = null;
-            let cloudUser = null;
-            let cloudUnsubscribe = null;
-            let isApplyingRemoteSnapshot = false;
-            let cloudStatus = 'local'; // 'local' | 'connecting' | 'synced' | 'error'
-
-            function updateCloudStatusUI(status, detailText = '') {
-                cloudStatus = status;
-                const dot = document.getElementById('cloud-dot');
-                const label = document.getElementById('cloud-label');
-                const note = document.getElementById('curator-sync-note');
-
-                if (status === 'synced') {
-                    dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                    label.textContent = 'Live Sync';
-                    if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, plaque, and letter update syncs with Nita.`;
-                } else if (status === 'connecting') {
-                    dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
-                    label.textContent = 'Syncing...';
-                } else if (status === 'error') {
-                    dot.className = 'w-2 h-2 rounded-full bg-burgundy';
-                    label.textContent = 'Sync Error';
-                    if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache—tap Sync Error to check config.';
-                } else {
-                    dot.className = 'w-2 h-2 rounded-full bg-brass-dark';
-                    label.textContent = 'Local Only';
-                    if (note) note.textContent = 'Upload your own photos into any frame and personalize each plaque. Tap "Local Only" in the header to enable real-time Cloud Sync for WhatsApp.';
-                }
+            {
+                id: 'ex-1',
+                title: 'Where Our Story Began',
+                date: 'First Chapter',
+                caption: 'The moment everything quietly shifted and life became warmer.',
+                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo+1'
+            },
+            {
+                id: 'ex-2',
+                title: 'August 31st',
+                date: 'Our Anniversary',
+                caption: 'The day we chose each other over pride and never looked back.',
+                image: 'https://placehold.co/800x600/6E222A/FAF7F2?text=Upload+Photo+2'
+            },
+            {
+                id: 'ex-3',
+                title: 'Your Favorite Smile',
+                date: 'Exhibit III',
+                caption: 'The quiet joy that turns every ordinary day into something rare.',
+                image: 'https://placehold.co/800x600/284C3B/FAF7F2?text=Upload+Photo+3'
+            },
+            {
+                id: 'ex-4',
+                title: 'Little Monthly Dates',
+                date: 'Tradition',
+                caption: 'One full day each month—matching outfits, shared coffee, and unhurried laughter.',
+                image: 'https://placehold.co/800x600/8C6B2C/FAF7F2?text=Upload+Photo+4'
+            },
+            {
+                id: 'ex-5',
+                title: 'Our Sanctuary',
+                date: 'Home',
+                caption: 'Home is no longer a place on a map; it is wherever you are.',
+                image: 'https://placehold.co/800x600/1B3529/FAF7F2?text=Upload+Photo+5'
+            },
+            {
+                id: 'ex-6',
+                title: 'Looking Ahead',
+                date: 'Future',
+                caption: 'Here is to every Christmas, every morning coffee, and every year to come.',
+                image: 'https://placehold.co/800x600/6E222A/D9BE80?text=Upload+Photo+6'
             }
+        ];
 
-            function parseFirebaseConfigInput(rawText) {
-                const trimmed = (rawText || '').trim();
-                if (!trimmed) return null;
-                // Support pasting `const firebaseConfig = { ... };`
-                const objectMatch = trimmed.match(/\{[\s\S]*\}/);
-                const candidate = objectMatch ? objectMatch[0] : trimmed;
-                try {
-                    return JSON.parse(candidate);
-                } catch (_) {
-                    // Convert JS-like unquoted keys to JSON safely
-                    const jsonified = candidate
-                        .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
-                        .replace(/'/g, '"')
-                        .replace(/,\s*}/g, '}');
-                    return JSON.parse(jsonified);
-                }
+        const DEFAULT_LETTER = {
+            title: 'For Jernita, This Christmas',
+            body: `Merry Christmas, my love.\n\nIf I could wrap up every quiet laugh, every late-night call, and every reason you make my days brighter, it still would not be enough to show how grateful I am for you.\n\nThank you for choosing me, for being my peace, and for walking beside me through every season. I hope this little museum reminds you that you are deeply cherished—today, tomorrow, and in all the years ahead.`,
+            signature: 'Always yours, with all my love'
+        };
+
+        // App State
+        let state = {
+            exhibits: [],
+            letter: { ...DEFAULT_LETTER },
+            curatorMode: false,
+            snowEnabled: true
+        };
+
+        let pendingUploadExhibitId = null;
+        let currentSpotlightIndex = 0;
+
+        // Cloud Sync State
+        let cloudConfig = null;
+        let cloudRoomId = DEFAULT_ROOM_ID;
+        let cloudDb = null;
+        let cloudUser = null;
+        let cloudUnsubscribe = null;
+        let isApplyingRemoteSnapshot = false;
+
+        // Toast Helper
+        let toastTimer = null;
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.toggle('bg-burgundy', isError);
+            el.classList.toggle('bg-forest', !isError);
+            el.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2800);
+        }
+
+        // Cloud Sync UI
+        function updateCloudStatusUI(status, detailText = '') {
+            const dot = document.getElementById('cloud-dot');
+            const label = document.getElementById('cloud-label');
+            const note = document.getElementById('curator-sync-note');
+            if (status === 'synced') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                label.textContent = 'Live Sync';
+                if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, plaque, and letter update syncs with Nita.`;
+            } else if (status === 'connecting') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
+                label.textContent = 'Syncing...';
+            } else if (status === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-burgundy';
+                label.textContent = 'Sync Error';
+                if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache—tap Sync Error to check config.';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-brass-dark';
+                label.textContent = 'Local Only';
+                if (note) note.textContent = 'Upload photos into any frame and personalize each plaque. Tap "Local Only" to enable Cloud Sync.';
             }
+        }
 
-            function loadSavedCloudConfig() {
-                // Environment-injected config takes priority if present
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    try {
-                        const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-                        const envRoom = typeof __app_id !== 'undefined' && __app_id ? String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_') : DEFAULT_ROOM_ID;
-                        return { config: envCfg, roomId: envRoom };
-                    } catch (_) {}
-                }
-                try {
-                    const raw = localStorage.getItem(CLOUD_CFG_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (parsed && parsed.config && parsed.config.apiKey && parsed.config.projectId) {
-                            return { config: parsed.config, roomId: parsed.roomId || DEFAULT_ROOM_ID };
-                        }
+        function parseFirebaseConfigInput(rawText) {
+            const trimmed = (rawText || '').trim();
+            if (!trimmed) return null;
+            const match = trimmed.match(/\{[\s\S]*\}/);
+            const candidate = match ? match[0] : trimmed;
+            try {
+                return JSON.parse(candidate);
+            } catch (_) {
+                const jsonified = candidate
+                    .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
+                    .replace(/'/g, '"')
+                    .replace(/,\s*}/g, '}');
+                return JSON.parse(jsonified);
+            }
+        }
+
+        function loadSavedCloudConfig() {
+            try {
+                const raw = localStorage.getItem(CLOUD_CFG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.config && parsed.config.apiKey && parsed.config.projectId) {
+                        return { config: parsed.config, roomId: parsed.roomId || DEFAULT_ROOM_ID };
                     }
+                }
+            } catch (_) {}
+            return { config: DEFAULT_FIREBASE_CONFIG, roomId: DEFAULT_ROOM_ID };
+        }
+
+        function getMuseumDocRef() {
+            return doc(cloudDb, 'museums', cloudRoomId);
+        }
+
+        async function connectCloudSync(config, roomId = DEFAULT_ROOM_ID) {
+            if (!config || !config.apiKey || !config.projectId) {
+                updateCloudStatusUI('error', 'Missing apiKey or projectId.');
+                return false;
+            }
+            if (cloudUnsubscribe) {
+                cloudUnsubscribe();
+                cloudUnsubscribe = null;
+            }
+            updateCloudStatusUI('connecting');
+            cloudConfig = config;
+            cloudRoomId = (roomId || DEFAULT_ROOM_ID).trim().replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_ROOM_ID;
+
+            try {
+                const appName = `museum-${cloudRoomId}-${config.projectId}`;
+                const app = initializeApp(config, appName);
+                const auth = getAuth(app);
+                await signInAnonymously(auth);
+                cloudUser = auth.currentUser;
+                cloudDb = getFirestore(app);
+                const museumRef = getMuseumDocRef();
+
+                cloudUnsubscribe = onSnapshot(
+                    museumRef,
+                    (snapshot) => {
+                        updateCloudStatusUI('synced');
+                        if (!snapshot.exists()) {
+                            pushStateToCloud();
+                            return;
+                        }
+                        const data = snapshot.data() || {};
+                        let remoteExhibits = state.exhibits;
+                        if (typeof data.exhibitsJson === 'string') {
+                            try { remoteExhibits = JSON.parse(data.exhibitsJson); } catch (_) {}
+                        }
+                        isApplyingRemoteSnapshot = true;
+                        if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
+                            state.exhibits = remoteExhibits;
+                        }
+                        if (data.letter && typeof data.letter === 'object') {
+                            state.letter = { ...DEFAULT_LETTER, ...data.letter };
+                        }
+                        saveLocalCacheOnly();
+                        renderExhibits();
+                        renderLetter();
+                        isApplyingRemoteSnapshot = false;
+                    },
+                    (err) => {
+                        console.error('Firestore listener error:', err);
+                        updateCloudStatusUI('error', 'Firestore read blocked. Check Anonymous Auth & Firestore Rules.');
+                    }
+                );
+
+                try {
+                    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ config: cloudConfig, roomId: cloudRoomId }));
                 } catch (_) {}
-                // Fall back to the baked-in Firebase config so Nita syncs automatically
-                if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
-                    return { config: DEFAULT_FIREBASE_CONFIG, roomId: DEFAULT_ROOM_ID };
-                }
-                return null;
+                return true;
+            } catch (err) {
+                console.error('Cloud sync failed:', err);
+                updateCloudStatusUI('error', err.message || 'Could not connect to Firebase.');
+                return false;
             }
+        }
 
-            function getMuseumDocRef() {
-                // Shared room document so all authenticated visitors (you & Nita) sync the same gallery
-                return doc(cloudDb, 'museums', cloudRoomId);
+        async function pushStateToCloud() {
+            if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
+            try {
+                await setDoc(getMuseumDocRef(), {
+                    exhibitsJson: JSON.stringify(state.exhibits),
+                    letter: { ...state.letter },
+                    updatedAt: Date.now()
+                }, { merge: true });
+                updateCloudStatusUI('synced');
+            } catch (err) {
+                console.error('Push failed:', err);
+                updateCloudStatusUI('error', 'Could not save to cloud (photo may be too large for Firestore 1MB limit).');
             }
+        }
 
-            async function connectCloudSync(config, roomId = DEFAULT_ROOM_ID) {
-                if (!config || !config.apiKey || !config.projectId) {
-                    updateCloudStatusUI('error', 'Missing apiKey or projectId in Firebase config.');
-                    return false;
+        function disconnectCloudSync() {
+            if (cloudUnsubscribe) {
+                cloudUnsubscribe();
+                cloudUnsubscribe = null;
+            }
+            cloudDb = null;
+            cloudUser = null;
+            cloudConfig = null;
+            try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (_) {}
+            updateCloudStatusUI('local');
+            showToast('Switched to Local Only mode.');
+        }
+
+        // Local Storage
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.exhibits = Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0 ? parsed.exhibits : DEFAULT_EXHIBITS.map(e => ({ ...e }));
+                    state.letter = parsed.letter ? { ...DEFAULT_LETTER, ...parsed.letter } : { ...DEFAULT_LETTER };
+                    state.curatorMode = Boolean(parsed.curatorMode);
+                    return;
                 }
-                if (cloudUnsubscribe) {
-                    cloudUnsubscribe();
-                    cloudUnsubscribe = null;
-                }
+            } catch (_) {}
+            state.exhibits = DEFAULT_EXHIBITS.map(e => ({ ...e }));
+            state.letter = { ...DEFAULT_LETTER };
+        }
 
-                updateCloudStatusUI('connecting');
-                cloudConfig = config;
-                cloudRoomId = (roomId || DEFAULT_ROOM_ID).trim().replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_ROOM_ID;
+        function saveLocalCacheOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    exhibits: state.exhibits,
+                    letter: state.letter,
+                    curatorMode: state.curatorMode
+                }));
+            } catch (_) {
+                showToast('Local cache full. Try smaller photos.', true);
+            }
+        }
 
-                try {
-                    const appName = `museum-${cloudRoomId}-${config.projectId}`;
-                    const app = initializeApp(config, appName);
-                    const auth = getAuth(app);
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                    cloudUser = auth.currentUser;
-                    if (!cloudUser) throw new Error('Authentication failed');
+        function saveState() {
+            saveLocalCacheOnly();
+            if (cloudDb && cloudUser && !isApplyingRemoteSnapshot) {
+                pushStateToCloud();
+            }
+        }
 
-                    cloudDb = getFirestore(app);
-                    const museumRef = getMuseumDocRef();
-
-                    cloudUnsubscribe = onSnapshot(
-                        museumRef,
-                        (snapshot) => {
-                            updateCloudStatusUI('synced');
-                            if (!snapshot.exists()) {
-                                // Seed initial gallery if room is empty
-                                pushStateToCloud();
-                                return;
+        // Image Compression (keeps Firestore doc compact)
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Could not read file'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image'));
+                    img.onload = () => {
+                        const maxDim = 900;
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
                             }
-                            const data = snapshot.data() || {};
-                            let remoteExhibits = state.exhibits;
-                            if (typeof data.exhibitsJson === 'string') {
-                                try { remoteExhibits = JSON.parse(data.exhibitsJson); } catch (_) {}
-                            } else if (Array.isArray(data.exhibits)) {
-                                remoteExhibits = data.exhibits;
-                            }
-
-                            isApplyingRemoteSnapshot = true;
-                            if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
-                                state.exhibits = remoteExhibits;
-                            }
-                            if (data.letter && typeof data.letter === 'object') {
-                                state.letter = { ...DEFAULT_LETTER, ...data.letter };
-                            }
-                            saveLocalCacheOnly();
-                            renderExhibits();
-                            renderLetter();
-                            isApplyingRemoteSnapshot = false;
-                        },
-                        (err) => {
-                            console.error('Firestore listener error:', err);
-                            updateCloudStatusUI('error', 'Firestore read blocked. Check Firestore rules or config.');
                         }
-                    );
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.68));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
-                    try {
-                        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ config: cloudConfig, roomId: cloudRoomId }));
-                    } catch (_) {}
-
-                    return true;
-                } catch (err) {
-                    console.error('Cloud sync connection failed:', err);
-                    updateCloudStatusUI('error', err.message || 'Could not connect to Firebase.');
-                    return false;
-                }
-            }
-
-            async function pushStateToCloud() {
-                if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
-                try {
-                    const museumRef = getMuseumDocRef();
-                    // Serialize nested exhibits array safely for Firestore
-                    await setDoc(museumRef, {
-                        exhibitsJson: JSON.stringify(state.exhibits),
-                        letter: { ...state.letter },
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                    updateCloudStatusUI('synced');
-                } catch (err) {
-                    console.error('Failed to push museum update to cloud:', err);
-                    updateCloudStatusUI('error', 'Could not save to Cloud Sync (check photo size or rules).');
-                }
-            }
-
-            function disconnectCloudSync() {
-                if (cloudUnsubscribe) {
-                    cloudUnsubscribe();
-                    cloudUnsubscribe = null;
-                }
-                cloudDb = null;
-                cloudUser = null;
-                cloudConfig = null;
-                try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (_) {}
-                updateCloudStatusUI('local');
-                showToast('Switched to Local Only mode.');
-            }
-// ... existing code ...
-            function saveLocalCacheOnly() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                        exhibits: state.exhibits,
-                        letter: state.letter,
-                        curatorMode: state.curatorMode
-                    }));
-                } catch (e) {
-                    console.error('Storage quota exceeded:', e);
-                    showToast('Local cache full! Try using fewer or smaller photos.', true);
-                }
-            }
-
-            // Save locally AND push to Firebase Firestore when connected
-            function saveState() {
-                saveLocalCacheOnly();
-                if (cloudDb && cloudUser && !isApplyingRemoteSnapshot) {
-                    pushStateToCloud();
-                }
-            }
-// ... existing code ...
-            // Cloud Sync Setup Modal wiring
-            const cloudModal = document.getElementById('cloud-setup-modal');
-            const cloudFeedback = document.getElementById('cloud-modal-feedback');
-
-            function openCloudModal() {
-                cloudFeedback.textContent = '';
-                document.getElementById('cloud-room-id').value = cloudRoomId || DEFAULT_ROOM_ID;
-                document.getElementById('cloud-config-json').value = cloudConfig ? JSON.stringify(cloudConfig, null, 2) : '';
-                cloudModal.classList.remove('hidden');
-            }
-            function closeCloudModal() { cloudModal.classList.add('hidden'); }
-
-            document.getElementById('cloud-status-btn').addEventListener('click', openCloudModal);
-            document.getElementById('close-cloud-modal-btn').addEventListener('click', closeCloudModal);
-            document.getElementById('cancel-cloud-btn').addEventListener('click', closeCloudModal);
-            document.getElementById('disconnect-cloud-btn').addEventListener('click', () => {
-                disconnectCloudSync();
-                closeCloudModal();
+        // Render Gallery
+        function renderExhibits() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            state.exhibits.forEach((ex, idx) => {
+                const card = document.createElement('article');
+                card.className = 'flex flex-col fade-up visible';
+                card.innerHTML = `
+                    <div class="museum-frame group cursor-pointer" data-open-spotlight="${idx}">
+                        <div class="museum-mat relative overflow-hidden aspect-[4/3] bg-cream">
+                            <img src="${ex.image}" alt="${ex.title}" class="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1B3529/D9BE80?text=Photo'">
+                        </div>
+                    </div>
+                    <div class="mt-4 px-2 text-center">
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Exhibit ${String(idx + 1).padStart(2, '0')}${ex.date ? ' · ' + ex.date : ''}</p>
+                        <h3 class="font-serif text-2xl font-semibold text-forest mt-0.5">${ex.title}</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 mt-1 leading-relaxed">${ex.caption || ''}</p>
+                        ${state.curatorMode ? `
+                            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+                                <button type="button" data-upload-id="${ex.id}" class="px-3 py-1 rounded-full bg-forest text-ivory text-[11px] font-medium hover:bg-forest-light">Upload Photo</button>
+                                <button type="button" data-edit-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/50 text-forest text-[11px] font-medium hover:bg-cream">Edit Plaque</button>
+                                ${state.exhibits.length > 1 ? `<button type="button" data-delete-id="${ex.id}" class="px-3 py-1 rounded-full border border-burgundy/40 text-burgundy text-[11px] font-medium hover:bg-burgundy/10">Delete</button>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
             });
 
-            document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                cloudFeedback.textContent = '';
-                const roomVal = document.getElementById('cloud-room-id').value.trim() || DEFAULT_ROOM_ID;
-                let parsedCfg = null;
-                try {
-                    parsedCfg = parseFirebaseConfigInput(document.getElementById('cloud-config-json').value);
-                } catch (_) {
-                    cloudFeedback.textContent = 'Invalid JSON / Firebase config format.';
-                    return;
-                }
-                if (!parsedCfg || !parsedCfg.apiKey || !parsedCfg.projectId) {
-                    cloudFeedback.textContent = 'Please include at least apiKey and projectId.';
-                    return;
-                }
-                cloudFeedback.textContent = 'Connecting to Cloud Sync...';
-                const ok = await connectCloudSync(parsedCfg, roomVal);
-                if (ok) {
-                    closeCloudModal();
-                    showToast('Live Cloud Sync connected!');
-                } else {
-                    cloudFeedback.textContent = 'Connection failed. Check your Firebase project settings.';
-                }
+            // Bind card actions
+            grid.querySelectorAll('[data-open-spotlight]').forEach(el => {
+                el.addEventListener('click', () => openSpotlight(Number(el.dataset.openSpotlight)));
             });
+            grid.querySelectorAll('[data-upload-id]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    pendingUploadExhibitId = btn.dataset.uploadId;
+                    document.getElementById('photo-upload-input').click();
+                });
+            });
+            grid.querySelectorAll('[data-edit-id]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditExhibitModal(btn.dataset.editId);
+                });
+            });
+            grid.querySelectorAll('[data-delete-id]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.exhibits = state.exhibits.filter(item => item.id !== btn.dataset.deleteId);
+                    saveState();
+                    renderExhibits();
+                    showToast('Exhibit removed.');
+                });
+            });
+        }
 
-            // Boot app on load
-            window.addEventListener('load', () => {
-                loadState();
-                updateModeUI();
-                updateCloudStatusUI('local');
+        function renderLetter() {
+            document.getElementById('letter-title').textContent = state.letter.title || DEFAULT_LETTER.title;
+            document.getElementById('letter-body').textContent = state.letter.body || DEFAULT_LETTER.body;
+            document.getElementById('letter-signature').textContent = state.letter.signature || DEFAULT_LETTER.signature;
+        }
+
+        function updateModeUI() {
+            const btn = document.getElementById('mode-toggle-btn');
+            const banner = document.getElementById('curator-banner');
+            const letterCtrl = document.getElementById('letter-edit-controls');
+            if (state.curatorMode) {
+                btn.textContent = 'Visitor Mode';
+                banner.classList.remove('hidden');
+                letterCtrl.classList.remove('hidden');
+            } else {
+                btn.textContent = 'Curator Mode';
+                banner.classList.add('hidden');
+                letterCtrl.classList.add('hidden');
+            }
+            renderExhibits();
+        }
+
+        // Photo Upload Handler
+        document.getElementById('photo-upload-input').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file || !pendingUploadExhibitId) return;
+            try {
+                showToast('Compressing & saving photo...');
+                const dataUrl = await compressImageFile(file);
+                const ex = state.exhibits.find(item => item.id === pendingUploadExhibitId);
+                if (ex) {
+                    ex.image = dataUrl;
+                    saveState();
+                    renderExhibits();
+                    showToast('Photo updated & synced!');
+                }
+            } catch (_) {
+                showToast('Could not process that image.', true);
+            } finally {
+                pendingUploadExhibitId = null;
+            }
+        });
+
+        // Spotlight Modal
+        const spotlightModal = document.getElementById('spotlight-modal');
+        function openSpotlight(index) {
+            if (!state.exhibits.length) return;
+            currentSpotlightIndex = (index + state.exhibits.length) % state.exhibits.length;
+            const ex = state.exhibits[currentSpotlightIndex];
+            document.getElementById('spotlight-img').src = ex.image;
+            document.getElementById('spotlight-num').textContent = `Exhibit ${String(currentSpotlightIndex + 1).padStart(2, '0')} of ${state.exhibits.length}${ex.date ? ' · ' + ex.date : ''}`;
+            document.getElementById('spotlight-title').textContent = ex.title;
+            document.getElementById('spotlight-caption').textContent = ex.caption || '';
+            spotlightModal.classList.remove('modal-hidden');
+        }
+        function closeSpotlight() { spotlightModal.classList.add('modal-hidden'); }
+        document.getElementById('close-spotlight-btn').addEventListener('click', closeSpotlight);
+        document.getElementById('spotlight-prev-btn').addEventListener('click', () => openSpotlight(currentSpotlightIndex - 1));
+        document.getElementById('spotlight-next-btn').addEventListener('click', () => openSpotlight(currentSpotlightIndex + 1));
+        spotlightModal.addEventListener('click', (e) => { if (e.target === spotlightModal) closeSpotlight(); });
+
+        // Edit Exhibit Modal
+        const editExhibitModal = document.getElementById('edit-exhibit-modal');
+        function openEditExhibitModal(id) {
+            const ex = state.exhibits.find(item => item.id === id);
+            if (!ex) return;
+            document.getElementById('edit-exhibit-id').value = ex.id;
+            document.getElementById('edit-exhibit-title').value = ex.title;
+            document.getElementById('edit-exhibit-date').value = ex.date || '';
+            document.getElementById('edit-exhibit-caption').value = ex.caption || '';
+            editExhibitModal.classList.remove('modal-hidden');
+        }
+        document.getElementById('cancel-edit-exhibit-btn').addEventListener('click', () => editExhibitModal.classList.add('modal-hidden'));
+        document.getElementById('edit-exhibit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-exhibit-id').value;
+            const ex = state.exhibits.find(item => item.id === id);
+            if (ex) {
+                ex.title = document.getElementById('edit-exhibit-title').value.trim();
+                ex.date = document.getElementById('edit-exhibit-date').value.trim();
+                ex.caption = document.getElementById('edit-exhibit-caption').value.trim();
+                saveState();
                 renderExhibits();
-                renderLetter();
-                document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-                initSnow();
-                drawSnow();
+                showToast('Plaque saved!');
+            }
+            editExhibitModal.classList.add('modal-hidden');
+        });
 
-                const savedCloud = loadSavedCloudConfig();
-                if (savedCloud) {
-                    connectCloudSync(savedCloud.config, savedCloud.roomId);
-                }
-
-                let alreadyUnlocked = false;
-                try {
-                    alreadyUnlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1';
-                } catch (e) {}
-
-                if (alreadyUnlocked) {
-                    unlockMuseum(false);
-                } else {
-                    showLockScreen(false);
-                }
+        // Add Exhibit Frame
+        document.getElementById('add-exhibit-btn').addEventListener('click', () => {
+            const newId = 'ex-' + Date.now();
+            state.exhibits.push({
+                id: newId,
+                title: 'New Memory',
+                date: 'Christmas 2026',
+                caption: 'Tap Upload Photo to add a new picture to this frame.',
+                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=New+Frame'
             });
+            saveState();
+            renderExhibits();
+            showToast('New frame added!');
+        });
+
+        // Edit Letter Modal
+        const editLetterModal = document.getElementById('edit-letter-modal');
+        document.getElementById('edit-letter-btn').addEventListener('click', () => {
+            document.getElementById('letter-title-input').value = state.letter.title;
+            document.getElementById('letter-body-input').value = state.letter.body;
+            document.getElementById('letter-signature-input').value = state.letter.signature;
+            editLetterModal.classList.remove('modal-hidden');
+        });
+        document.getElementById('cancel-edit-letter-btn').addEventListener('click', () => editLetterModal.classList.add('modal-hidden'));
+        document.getElementById('edit-letter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.letter = {
+                title: document.getElementById('letter-title-input').value.trim(),
+                body: document.getElementById('letter-body-input').value,
+                signature: document.getElementById('letter-signature-input').value.trim()
+            };
+            saveState();
+            renderLetter();
+            editLetterModal.classList.add('modal-hidden');
+            showToast('Letter updated!');
+        });
+
+        // Mode Toggle Buttons
+        document.getElementById('mode-toggle-btn').addEventListener('click', () => {
+            state.curatorMode = !state.curatorMode;
+            saveLocalCacheOnly();
+            updateModeUI();
+        });
+        document.getElementById('switch-visitor-inline').addEventListener('click', () => {
+            state.curatorMode = false;
+            saveLocalCacheOnly();
+            updateModeUI();
+        });
+
+        // Cloud Setup Modal Wiring
+        const cloudModal = document.getElementById('cloud-setup-modal');
+        const cloudFeedback = document.getElementById('cloud-modal-feedback');
+        document.getElementById('cloud-status-btn').addEventListener('click', () => {
+            cloudFeedback.textContent = '';
+            document.getElementById('cloud-room-id').value = cloudRoomId || DEFAULT_ROOM_ID;
+            document.getElementById('cloud-config-json').value = cloudConfig ? JSON.stringify(cloudConfig, null, 2) : JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+            cloudModal.classList.remove('modal-hidden');
+        });
+        const closeCloudModal = () => cloudModal.classList.add('modal-hidden');
+        document.getElementById('close-cloud-modal-btn').addEventListener('click', closeCloudModal);
+        document.getElementById('cancel-cloud-btn').addEventListener('click', closeCloudModal);
+        document.getElementById('disconnect-cloud-btn').addEventListener('click', () => {
+            disconnectCloudSync();
+            closeCloudModal();
+        });
+        document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            cloudFeedback.textContent = '';
+            const roomVal = document.getElementById('cloud-room-id').value.trim() || DEFAULT_ROOM_ID;
+            let parsed = null;
+            try {
+                parsed = parseFirebaseConfigInput(document.getElementById('cloud-config-json').value);
+            } catch (_) {
+                cloudFeedback.textContent = 'Invalid JSON / Firebase config format.';
+                return;
+            }
+            cloudFeedback.textContent = 'Connecting...';
+            const ok = await connectCloudSync(parsed, roomVal);
+            if (ok) {
+                closeCloudModal();
+                showToast('Live Cloud Sync connected!');
+            } else {
+                cloudFeedback.textContent = 'Connection failed. Check Firebase settings.';
+            }
+        });
+
+        // PIN Lock Screen Logic
+        const lockScreen = document.getElementById('lock-screen');
+        const pinContainer = document.getElementById('pin-container');
+        const pinInputs = Array.from(pinContainer.querySelectorAll('.pin-box'));
+        const pinError = document.getElementById('pin-error');
+        let pinVisible = false;
+
+        function clearPinInputs() {
+            pinInputs.forEach(inp => inp.value = '');
+            pinError.textContent = '';
+            pinInputs[0]?.focus();
+        }
+
+        function unlockMuseum() {
+            try { sessionStorage.setItem(UNLOCK_SESSION_KEY, '1'); } catch (_) {}
+            lockScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => lockScreen.classList.add('modal-hidden'), 450);
+        }
+
+        function showLockScreen() {
+            try { sessionStorage.removeItem(UNLOCK_SESSION_KEY); } catch (_) {}
+            clearPinInputs();
+            lockScreen.classList.remove('modal-hidden', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => pinInputs[0]?.focus(), 100);
+        }
+
+        function checkPin() {
+            const entered = pinInputs.map(i => i.value).join('');
+            if (entered.length < 6) return;
+            if (entered === REQUIRED_PIN) {
+                pinError.textContent = '';
+                unlockMuseum();
+            } else {
+                pinError.textContent = 'Incorrect passcode. Please try again.';
+                pinContainer.classList.remove('animate-shake');
+                void pinContainer.offsetWidth;
+                pinContainer.classList.add('animate-shake');
+                setTimeout(clearPinInputs, 450);
+            }
+        }
+
+        pinInputs.forEach((inp, idx) => {
+            inp.addEventListener('input', () => {
+                inp.value = inp.value.replace(/\D/g, '').slice(-1);
+                if (inp.value && idx < pinInputs.length - 1) pinInputs[idx + 1].focus();
+                checkPin();
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !inp.value && idx > 0) pinInputs[idx - 1].focus();
+            });
+            inp.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                pasted.split('').forEach((ch, i) => { if (pinInputs[i]) pinInputs[i].value = ch; });
+                checkPin();
+            });
+        });
+
+        document.getElementById('toggle-pin-visibility').addEventListener('click', (e) => {
+            pinVisible = !pinVisible;
+            pinInputs.forEach(inp => inp.type = pinVisible ? 'text' : 'password');
+            e.target.textContent = pinVisible ? 'Hide Digits' : 'Show Digits';
+        });
+        document.getElementById('clear-pin-btn').addEventListener('click', clearPinInputs);
+        document.getElementById('lock-museum-btn').addEventListener('click', showLockScreen);
+
+        // Gentle Snow Canvas
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let flakes = [];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        function initSnow() {
+            resizeCanvas();
+            flakes = Array.from({ length: 45 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 1,
+                speed: Math.random() * 0.7 + 0.3,
+                drift: Math.random() * 0.5 - 0.25
+            }));
+        }
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (state.snowEnabled) {
+                ctx.fillStyle = 'rgba(217, 190, 128, 0.55)';
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    f.y += f.speed;
+                    f.x += f.drift;
+                    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.x < 0) f.x = canvas.width;
+                });
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        document.getElementById('snow-toggle-btn').addEventListener('click', () => {
+            state.snowEnabled = !state.snowEnabled;
+            document.getElementById('snow-label').textContent = state.snowEnabled ? '❄ On' : '❄ Off';
+        });
+
+        // Boot App
+        window.addEventListener('load', () => {
+            loadState();
+            updateModeUI();
+            renderLetter();
+            initSnow();
+            drawSnow();
+            document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+
+            const savedCloud = loadSavedCloudConfig();
+            if (savedCloud) {
+                connectCloudSync(savedCloud.config, savedCloud.roomId);
+            }
+
+            let alreadyUnlocked = false;
+            try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1'; } catch (_) {}
+            if (alreadyUnlocked) {
+                unlockMuseum();
+            } else {
+                showLockScreen();
+            }
+        });
     </script>
 </body>
 </html>
