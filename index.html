@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Museum of Us — A Christmas Exhibit for Nita</title>
+    <title>The Museum of Us — A Christmas Exhibit for Jernita Sihombing</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -124,7 +124,7 @@
             </div>
             <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-1" data-i18n="privateExhibit">Private Christmas Exhibit</p>
             <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-2" data-i18n="museumTitle">The Museum of Us</h1>
-            <p class="text-xs sm:text-sm text-charcoal/70 mb-6" data-i18n="pinSubtitle">Enter the 6-digit passcode to unlock this exhibit for Nita.</p>
+            <p class="text-xs sm:text-sm text-charcoal/70 mb-6" data-i18n="pinSubtitle">Enter the 6-digit passcode to unlock this exhibit for Jernita Sihombing.</p>
 
             <!-- 6 Individual Square PIN Boxes -->
             <div id="pin-container" class="flex items-center justify-center gap-2 sm:gap-2.5 mb-4">
@@ -150,10 +150,10 @@
         <!-- Sticky Top Header -->
         <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-brass/30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-                <div class="min-w-0">
+                <button id="header-title-btn" type="button" class="min-w-0 text-left rounded-lg hover:opacity-80 transition cursor-pointer" title="Kembali ke atas / Scroll to top">
                     <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold leading-none" data-i18n="headerTag">Christmas Exhibit</p>
                     <h2 class="font-serif text-lg sm:text-2xl font-semibold text-forest truncate" data-i18n="museumTitle">The Museum of Us</h2>
-                </div>
+                </button>
 
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <!-- Lock Museum Button -->
@@ -191,7 +191,7 @@
         </header>
 
         <!-- Hidden Repo Audio Element -->
-        <audio id="museum-bgm" src="./assets/christmas-museum.mp3" loop preload="none"></audio>
+        <audio id="museum-bgm" src="./christmas-museum.mp3" loop preload="auto"></audio>
 
         <!-- Main Content -->
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -208,7 +208,7 @@
                     </div>
                     <div>
                         <p class="text-sm font-semibold text-brass-light" data-i18n="curatorActive">Curator Mode Active</p>
-                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed" data-i18n="curatorNote">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
+                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed" data-i18n="curatorNote">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Jernita Sihombing.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -240,7 +240,7 @@
         <!-- Footer -->
         <footer class="border-t border-brass/25 bg-cream/60 py-6 px-4 text-center">
             <div class="max-w-6xl mx-auto flex flex-col items-center justify-center gap-3">
-                <p class="font-serif text-base text-forest" data-i18n="footerText">Curated with love for Nita · Merry Christmas</p>
+                <p class="font-serif text-base text-forest" data-i18n="footerText">Curated with love for Jernita Sihombing · Merry Christmas</p>
                 <!-- Discreet Curator Settings Gear Icon (Locked with 460546) -->
                 <button id="footer-settings-btn" type="button" class="p-2 rounded-full text-charcoal/40 hover:text-forest hover:bg-brass/15 transition" title="Curator Settings" aria-label="Curator Settings">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -395,6 +395,13 @@
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2.5 rounded-full bg-forest text-ivory text-xs font-medium shadow-xl border border-brass/50"></div>
 
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scroll-top-btn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest text-ivory border border-brass/60 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-300 hover:bg-forest-light">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
     <!-- APP LOGIC WITH FIREBASE CLOUD SYNC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -419,8 +426,8 @@
         };
 
         const DEFAULT_LETTER = {
-            title: 'For Jernita',
-            body: 'Merry Christmas, Nita. Every quiet moment with you has become my favorite place to return to.',
+            title: 'For Jernita Sihombing',
+            body: 'Merry Christmas, Jernita Sihombing. Every quiet moment with you has become my favorite place to return to.',
             signature: 'Always yours'
         };
 
@@ -694,7 +701,7 @@
             en: {
                 privateExhibit: 'Private Christmas Exhibit',
                 museumTitle: 'The Museum of Us',
-                pinSubtitle: 'Enter the 6-digit passcode to unlock this exhibit for Nita.',
+                pinSubtitle: 'Enter the 6-digit passcode to unlock this exhibit for Jernita Sihombing.',
                 showDigits: 'Show Digits',
                 hideDigits: 'Hide Digits',
                 clear: 'Clear',
@@ -704,13 +711,13 @@
                 localOnly: 'Local Only',
                 syncing: 'Syncing...',
                 syncError: 'Sync Error',
-                heroGreeting: 'Merry Christmas, Nita',
+                heroGreeting: 'Merry Christmas, Jernita Sihombing',
                 heroTitle: 'A Quiet Gallery of Our Favorite Moments',
                 heroSubtitle: 'Every frame holds a memory, a laugh, and a reason why my heart always chooses you. Tap any frame to step closer.',
                 curatorActive: 'Curator Mode Active',
-                curatorNote: 'Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.',
+                curatorNote: 'Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Jernita Sihombing.',
                 letterWing: 'Final Wing · A Letter',
-                footerText: 'Curated with love for Nita · Merry Christmas',
+                footerText: 'Curated with love for Jernita Sihombing · Merry Christmas',
                 curatorTitle: 'Curator Access',
                 curatorPrompt: 'Enter the curator passcode to edit exhibits or settings.',
                 unlock: 'Unlock',
@@ -765,12 +772,12 @@
                 musicOn: '♪ On',
                 musicOff: '♪ Off',
                 musicUnavailable: '♪ N/A',
-                musicError: 'Could not play audio file. Check assets/christmas-museum.mp3.'
+                musicError: 'Could not play audio file. Check christmas-museum.mp3.'
             },
             id: {
                 privateExhibit: 'Pameran Natal Pribadi',
                 museumTitle: 'Museum Kita',
-                pinSubtitle: 'Masukkan 6 digit kode sandi untuk membuka pameran ini untuk Nita.',
+                pinSubtitle: 'Masukkan 6 digit kode sandi untuk membuka pameran ini untuk Jernita Sihombing.',
                 showDigits: 'Tampilkan Angka',
                 hideDigits: 'Sembunyikan Angka',
                 clear: 'Hapus',
@@ -780,13 +787,13 @@
                 localOnly: 'Lokal Saja',
                 syncing: 'Menyinkronkan...',
                 syncError: 'Gagal Sinkron',
-                heroGreeting: 'Selamat Natal, Nita',
+                heroGreeting: 'Selamat Natal, Jernita Sihombing',
                 heroTitle: 'Galeri Tenang dari Momen Favorit Kita',
                 heroSubtitle: 'Setiap bingkai menyimpan kenangan, tawa, dan alasan mengapa hatiku selalu memilihmu. Ketuk bingkai mana pun untuk melihat lebih dekat.',
                 curatorActive: 'Mode Kurator Aktif',
-                curatorNote: 'Unggah foto sendiri, atur bingkai menjadi Horizontal atau Potret, dan sesuaikan plakat. Sinkronisasi Awan otomatis berbagi pembaruan dengan Nita.',
+                curatorNote: 'Unggah foto sendiri, atur bingkai menjadi Horizontal atau Potret, dan sesuaikan plakat. Sinkronisasi Awan otomatis berbagi pembaruan dengan Jernita Sihombing.',
                 letterWing: 'Ruang Terakhir · Sepucuk Surat',
-                footerText: 'Dikurasi dengan cinta untuk Nita · Selamat Natal',
+                footerText: 'Dikurasi dengan cinta untuk Jernita Sihombing · Selamat Natal',
                 curatorTitle: 'Akses Kurator',
                 curatorPrompt: 'Masukkan kode sandi kurator untuk mengedit pameran atau pengaturan.',
                 unlock: 'Buka Kunci',
@@ -841,15 +848,17 @@
                 musicOn: '♪ Aktif',
                 musicOff: '♪ Mati',
                 musicUnavailable: '♪ Kosong',
-                musicError: 'Gagal memutar audio. Periksa assets/christmas-museum.mp3.'
+                musicError: 'Gagal memutar audio. Periksa christmas-museum.mp3.'
             }
         };
 
         function getLang() {
             try {
-                return localStorage.getItem(LANG_STORAGE_KEY) === 'id' ? 'id' : 'en';
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                if (saved === 'en' || saved === 'id') return saved;
+                return 'id';
             } catch (_) {
-                return 'en';
+                return 'id';
             }
         }
 
@@ -1269,23 +1278,36 @@
             if (!lockScreen) return;
             lockScreen.classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => lockScreen.classList.add('modal-hidden'), 300);
+
+            // Attempt autoplay on user unlock (browsers allow playback after a tap/PIN entry)
+            if (typeof bgmEl !== 'undefined' && bgmEl) {
+                bgmEl.play().then(() => {
+                    musicUnavailable = false;
+                    syncMusicButtonUI();
+                }).catch(() => {
+                    syncMusicButtonUI();
+                });
+            }
         }
 
         function verifyEnteredPin() {
-            const code = getEnteredPin();
-            if (code.length < REQUIRED_PIN.length) return;
-            if (code === REQUIRED_PIN) {
+            const entered = getEnteredPin();
+            if (entered.length < REQUIRED_PIN.length) return;
+
+            if (entered === REQUIRED_PIN) {
+                if (pinError) pinError.textContent = '';
                 unlockMuseum(true);
-            } else {
-                if (pinError) pinError.textContent = t('wrongPin');
-                const container = document.getElementById('pin-container');
-                if (container) {
-                    container.classList.remove('animate-shake');
-                    void container.offsetWidth;
-                    container.classList.add('animate-shake');
-                }
-                setTimeout(() => clearPinInputs(true), 250);
+                return;
             }
+
+            if (pinError) pinError.textContent = t('wrongPin');
+            const pinContainer = document.getElementById('pin-container');
+            if (pinContainer) {
+                pinContainer.classList.remove('animate-shake');
+                void pinContainer.offsetWidth;
+                pinContainer.classList.add('animate-shake');
+            }
+            setTimeout(() => clearPinInputs(true), 350);
         }
 
         pinInputs.forEach((input, idx) => {
@@ -1348,6 +1370,10 @@
             musicUnavailable = true;
             syncMusicButtonUI();
         });
+        bgmEl?.addEventListener('canplay', () => {
+            musicUnavailable = false;
+            syncMusicButtonUI();
+        });
         bgmEl?.addEventListener('play', () => {
             musicUnavailable = false;
             syncMusicButtonUI();
@@ -1362,6 +1388,9 @@
                 return;
             }
             try {
+                if (musicUnavailable) {
+                    bgmEl.load();
+                }
                 await bgmEl.play();
                 musicUnavailable = false;
                 syncMusicButtonUI();
@@ -1380,6 +1409,23 @@
                 showToast(btn.dataset.lang === 'id' ? t('langChangedId') : t('langChangedEn'));
             });
         });
+
+        // Header Title & Floating Scroll-to-Top Controls
+        const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('header-title-btn')?.addEventListener('click', scrollToTop);
+
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        scrollTopBtn?.addEventListener('click', scrollToTop);
+
+        function updateScrollTopVisibility() {
+            if (!scrollTopBtn) return;
+            const show = window.scrollY > 260;
+            scrollTopBtn.classList.toggle('opacity-0', !show);
+            scrollTopBtn.classList.toggle('pointer-events-none', !show);
+            scrollTopBtn.classList.toggle('translate-y-2', !show);
+        }
+
+        window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
 
         // Falling Snow Canvas Animation
         const snowCanvas = document.getElementById('snow-canvas');
@@ -1440,6 +1486,7 @@
             applyLanguageUI();
             renderLetter();
             syncMusicButtonUI();
+            updateScrollTopVisibility();
             initSnow();
             drawSnow();
             document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
@@ -1453,6 +1500,8 @@
             try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1'; } catch (_) {}
             if (alreadyUnlocked) {
                 unlockMuseum();
+                // Direct page-reload autoplay may still be blocked by browsers until a tap
+                bgmEl?.play().catch(() => {});
             } else {
                 showLockScreen();
             }
