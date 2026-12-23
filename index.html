@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Museum of Us — A Christmas Exhibit for Nita</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF6F0',
+                        cream: '#F3ECE1',
+                        forest: '#1B3B2B',
+                        'forest-light': '#28523D',
+                        brass: '#C5A059',
+                        'brass-dark': '#9E7D3B',
+                        'brass-light': '#DFC487',
+                        burgundy: '#7A2626',
+                        charcoal: '#2B2B2B',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Museum Frame & Gallery Aesthetics */
+        body {
+            background-color: #FAF6F0;
+            color: #2B2B2B;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle Gallery Wall Texture */
+        .gallery-wall {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Ornate Antique Brass / Gold Frame */
+        .museum-frame {
+            position: relative;
+            background: linear-gradient(145deg, #DFC487 0%, #C5A059 35%, #9E7D3B 70%, #C5A059 100%);
+            padding: 12px;
+            border-radius: 4px;
+            box-shadow: 
+                0 18px 38px -12px rgba(27, 59, 43, 0.22),
+                0 8px 16px -6px rgba(0, 0, 0, 0.14),
+                inset 0 1px 2px rgba(255, 255, 255, 0.65),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .museum-frame:active {
+            transform: scale(0.985);
+        }
+
+        @media (min-width: 768px) {
+            .museum-frame:hover {
+                transform: translateY(-4px);
+                box-shadow: 
+                    0 24px 48px -14px rgba(27, 59, 43, 0.26),
+                    0 12px 20px -8px rgba(0, 0, 0, 0.16),
+                    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+                    inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        /* Inner Matted Cream Border */
+        .museum-mat {
+            background-color: #FCF9F4;
+            padding: 14px;
+            border: 1px solid rgba(158, 125, 59, 0.25);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Fine Art Artwork Container */
+        .artwork-window {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background-color: #EFE9DF;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Museum Brass Plaque */
+        .museum-plaque {
+            background: #FCF9F4;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            box-shadow: 0 4px 12px rgba(27, 59, 43, 0.06);
+        }
+
+        /* Stationery Paper for Christmas Letter */
+        .stationery-paper {
+            background: #FFFCF7;
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(197, 160, 89, 0.14) 32px);
+            background-size: 100% 32px;
+            box-shadow: 
+                0 20px 45px -15px rgba(27, 59, 43, 0.18),
+                0 0 0 1px rgba(197, 160, 89, 0.35),
+                inset 0 0 60px rgba(197, 160, 89, 0.06);
+        }
+
+        /* Wax Seal Effect */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #9E3434 0%, #7A2626 55%, #521616 100%);
+            box-shadow: 
+                0 6px 14px rgba(82, 22, 22, 0.38),
+                inset 0 2px 4px rgba(255, 255, 255, 0.25),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Lock Screen Square PIN Boxes & Shake Animation */
+        .pin-box {
+            width: 46px;
+            height: 54px;
+            background: #FFFCF7;
+            border: 1.5px solid rgba(197, 160, 89, 0.55);
+            border-radius: 6px;
+            color: #1B3B2B;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            text-align: center;
+            caret-color: #7A2626;
+            box-shadow: inset 0 2px 6px rgba(27, 59, 43, 0.08), 0 4px 10px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        @media (min-width: 640px) {
+            .pin-box {
+                width: 54px;
+                height: 62px;
+                font-size: 1.65rem;
+            }
+        }
+        .pin-box:focus {
+            outline: none;
+            border-color: #1B3B2B;
+            background: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.3), 0 8px 16px rgba(27, 59, 43, 0.16);
+        }
+        .pin-box.filled {
+            border-color: #9E7D3B;
+            background: #FCF7EC;
+        }
+        .pin-box.error {
+            border-color: #7A2626;
+            background: #FDF2F2;
+            color: #7A2626;
+        }
+
+        @keyframes pin-shake {
+            0%, 100% { transform: translateX(0); }
+            18% { transform: translateX(-8px); }
+            36% { transform: translateX(8px); }
+            54% { transform: translateX(-6px); }
+            72% { transform: translateX(6px); }
+            90% { transform: translateX(-3px); }
+        }
+        .pin-shake {
+            animation: pin-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        /* Snow Canvas Overlay */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.85;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Subtle Reveal Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hide scrollbars inside modal if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="gallery-wall font-sans antialiased selection:bg-brass/25 selection:text-forest">
+
+    <!-- FULL-SCREEN ORNATE CHRISTMAS LOCK SCREEN (PIN: 220508) -->
+    <div id="lock-screen" class="fixed inset-0 z-50 gallery-wall flex flex-col items-center justify-center px-5 py-8 transition-all duration-500 ease-out" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="absolute inset-4 sm:inset-8 border border-brass/35 rounded-t-[130px] sm:rounded-t-[200px] rounded-b-xl pointer-events-none"></div>
+        <div class="relative z-10 w-full max-w-md bg-[#FFFCF7]/95 backdrop-blur-md border border-brass/50 rounded-2xl p-6 sm:p-9 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-forest/5 border border-brass/50 flex items-center justify-center shadow-inner">
+                <svg class="w-7 h-7 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                </svg>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-[0.26em] text-brass-dark font-semibold mb-1.5">Private Holiday Vault</p>
+            <h1 id="lock-title" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-1.5">The Museum of Us</h1>
+            <p class="text-xs sm:text-sm text-charcoal/75 mb-6">
+                Enter our 6-digit passkey to unlock Nita&rsquo;s Christmas exhibit.
+            </p>
+
+            <!-- 6 Individual Square PIN Boxes -->
+            <div id="pin-boxes-container" class="flex items-center justify-center gap-1.5 sm:gap-2.5 mb-4" aria-label="6-digit PIN input">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 1" class="pin-box" data-pin-index="0">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 2" class="pin-box" data-pin-index="1">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 3" class="pin-box" data-pin-index="2">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 4" class="pin-box" data-pin-index="3">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 5" class="pin-box" data-pin-index="4">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 6" class="pin-box" data-pin-index="5">
+            </div>
+
+            <!-- Gentle Feedback Message -->
+            <p id="pin-feedback" class="min-h-[20px] text-xs font-medium text-burgundy mb-4 transition-opacity" aria-live="polite"></p>
+
+            <!-- Controls: Mask/Reveal Toggle + Clear/Reset + Unlock -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button id="toggle-mask-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/45 bg-cream/80 text-forest text-xs font-medium hover:bg-brass/15 transition">
+                    Show Digits
+                </button>
+                <button id="clear-pin-btn" type="button" class="px-3.5 py-2 rounded-full border border-brass/45 bg-cream/80 text-charcoal text-xs font-medium hover:bg-cream transition">
+                    Clear
+                </button>
+                <button id="unlock-pin-btn" type="button" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold tracking-wide hover:bg-forest-light active:scale-95 transition shadow-sm">
+                    Unlock Museum
+                </button>
+            </div>
+
+            <p class="mt-5 text-[11px] text-charcoal/50">
+                Hint: Our special date &bull; Merry Christmas, Nita
+            </p>
+        </div>
+    </div>
+
+    <!-- Subtle Falling Snow Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Hidden File Input for Photo Uploads -->
+    <input type="file" id="global-photo-input" accept="image/*" class="hidden">
+
+    <!-- Sticky Top Bar (Lock, Curator Toggle & Snow Toggle) -->
+    <header id="top-bar" class="fixed top-0 left-0 right-0 z-30 transition-all duration-300 bg-ivory/85 backdrop-blur-md border-b border-brass/20">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+            <a href="#entrance" class="flex items-center gap-2 text-forest hover:opacity-80 transition min-w-0">
+                <svg class="w-5 h-5 text-brass shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L9 7h6l-3-5zM5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 18h16M3 21h18"/>
+                </svg>
+                <span class="font-serif font-semibold text-sm sm:text-base tracking-wide truncate">The Museum of Us</span>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Lock Museum Button -->
+                <button id="lock-museum-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium flex items-center gap-1" title="Re-lock the museum">
+                    <svg class="w-3.5 h-3.5 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                    <span class="hidden sm:inline">Lock Museum</span>
+                </button>
+
+                <!-- Snow Toggle Button -->
+                <button id="snow-toggle-btn" type="button" aria-label="Toggle Snow" class="p-2 rounded-full border border-brass/30 bg-cream/70 text-forest hover:bg-brass/15 transition text-xs flex items-center justify-center" title="Toggle falling snow">
+                    <svg id="snow-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20m-4.93-7.07L6.93 19.07m0-14.14l10.14 14.14"/>
+                    </svg>
+                </button>
+
+                <!-- Curator / Visitor Mode Toggle -->
+                <button id="mode-toggle-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium tracking-wide flex items-center gap-1.5 border transition shadow-sm">
+                    <span id="mode-dot" class="w-2 h-2 rounded-full"></span>
+                    <span id="mode-label">Curator Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. ENTRANCE HALL (HERO VIEW) -->
+    <section id="entrance" class="relative min-h-[100svh] flex flex-col items-center justify-center px-6 pt-20 pb-12 text-center overflow-hidden">
+        <!-- Decorative Corner Arch / Lines -->
+        <div class="absolute inset-4 sm:inset-8 border border-brass/30 rounded-t-[140px] sm:rounded-t-[220px] rounded-b-lg pointer-events-none"></div>
+        <div class="absolute inset-6 sm:inset-10 border border-brass/15 rounded-t-[132px] sm:rounded-t-[212px] rounded-b-md pointer-events-none"></div>
+
+        <!-- Subtle Evergreen Wreath Emblem -->
+        <div class="relative mb-6 z-10 fade-up visible">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full bg-forest/5 border border-brass/40 flex items-center justify-center shadow-inner">
+                <svg class="w-11 h-11 sm:w-12 sm:h-12 text-forest" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 10L28 20H36L32 10Z" fill="#C5A059"/>
+                    <path d="M32 16L18 36H26L14 50H50L38 36H46L32 16Z" fill="#1B3B2B" stroke="#C5A059" stroke-width="1.5" stroke-linejoin="round"/>
+                    <rect x="29" y="50" width="6" height="6" rx="1" fill="#7A2626"/>
+                    <circle cx="28" cy="30" r="1.8" fill="#DFC487"/>
+                    <circle cx="36" cy="40" r="1.8" fill="#DFC487"/>
+                    <circle cx="24" cy="44" r="1.8" fill="#7A2626"/>
+                    <circle cx="35" cy="28" r="1.5" fill="#FAF6F0"/>
+                </svg>
+            </div>
+        </div>
+
+        <p class="z-10 text-xs sm:text-sm uppercase tracking-[0.28em] text-brass-dark font-semibold mb-3 fade-up visible">
+            Private Holiday Exhibition &bull; Est. 2026
+        </p>
+
+        <h1 class="z-10 font-serif text-4xl sm:text-6xl font-bold text-forest leading-tight mb-4 max-w-2xl fade-up visible">
+            Merry Christmas, <span class="italic text-burgundy">Nita</span>
+        </h1>
+
+        <div class="z-10 w-16 h-[1.5px] bg-brass mx-auto mb-5 fade-up visible"></div>
+
+        <p class="z-10 text-base sm:text-lg text-charcoal/80 max-w-md mx-auto leading-relaxed font-light mb-10 fade-up visible">
+            A private gallery of my favorite memories with you.
+        </p>
+
+        <div class="z-10 flex flex-col sm:flex-row items-center gap-3 fade-up visible">
+            <a href="#gallery" id="enter-museum-btn" class="group px-8 py-4 rounded-full bg-forest text-ivory font-serif text-base sm:text-lg tracking-wide shadow-lg shadow-forest/20 hover:bg-forest-light active:scale-95 transition flex items-center gap-3">
+                <span>Enter the Museum</span>
+                <svg class="w-4 h-4 text-brass-light group-hover:translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </a>
+        </div>
+
+        <p class="z-10 mt-10 text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
+            Curated with love &bull; Scroll to begin tour
+        </p>
+    </section>
+
+    <!-- 2. MUSEUM GALLERY SECTION -->
+    <main id="gallery" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20">
+        
+        <!-- Gallery Wing Header -->
+        <div class="text-center mb-10 sm:mb-14 fade-up">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-burgundy font-semibold mb-2">Main Exhibition Wing</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-forest font-semibold mb-3">Our Cherished Moments</h2>
+            <p class="text-sm sm:text-base text-charcoal/70 max-w-lg mx-auto">
+                Tap any framed photograph to view it in the Spotlight Tour. Switch to <span class="font-semibold text-forest">Curator Mode</span> at the top to upload our photos or edit the plaques.
+            </p>
+        </div>
+
+        <!-- Curator Mode Banner Tip -->
+        <div id="curator-banner" class="hidden mb-8 p-4 rounded-xl bg-forest text-ivory border border-brass/40 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-brass/20 text-brass-light shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
+                    <p class="text-xs text-ivory/80 leading-relaxed">Upload your own photos into any frame and personalize each plaque. Everything auto-saves on this device. Note: this client-side PIN lock deters casual taps rather than providing server-side security.</p>
+                </div>
+            </div>
+            <button id="switch-visitor-inline" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-ivory text-forest text-xs font-semibold hover:bg-brass-light transition">
+                Preview as Visitor
+            </button>
+        </div>
+
+        <!-- Exhibits Responsive Grid -->
+        <div id="exhibits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12">
+            <!-- Exhibits rendered dynamically via JavaScript -->
+        </div>
+
+        <!-- Add New Exhibit Button (Visible in Curator Mode) -->
+        <div id="add-exhibit-wrapper" class="mt-12 text-center hidden">
+            <button id="add-exhibit-btn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border-2 border-dashed border-brass text-forest font-serif text-base font-medium hover:bg-brass/10 active:scale-95 transition">
+                <svg class="w-5 h-5 text-brass-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Add New Exhibit</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- 3. FINAL ROOM — THE CHRISTMAS LETTER -->
+    <section id="christmas-letter" class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-24">
+        <div class="text-center mb-8 fade-up">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-2">Final Room</p>
+            <h2 class="font-serif text-3xl text-forest font-semibold">The Christmas Letter</h2>
+        </div>
+
+        <div class="stationery-paper relative rounded-lg p-7 sm:p-12 fade-up">
+            <!-- Subtle Inner Gold Border -->
+            <div class="absolute inset-3 border border-brass/25 rounded pointer-events-none"></div>
+
+            <!-- Letter Header -->
+            <div class="relative flex items-center justify-between mb-6 pb-4 border-b border-brass/25">
+                <div>
+                    <p class="font-serif italic text-lg sm:text-xl text-forest" id="letter-salutation">My Dearest Nita,</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-charcoal/50 mt-0.5">Christmas Eve &bull; 2026</p>
+                </div>
+                <button id="edit-letter-btn" type="button" class="hidden curator-only px-3 py-1.5 rounded-full border border-brass/50 bg-cream/80 text-forest text-xs font-medium hover:bg-brass/15 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/>
+                    </svg>
+                    <span>Edit</span>
+                </button>
+            </div>
+
+            <!-- Letter Body -->
+            <div id="letter-body" class="relative font-serif text-base sm:text-[17px] leading-[32px] text-charcoal/90 whitespace-pre-line"></div>
+
+            <!-- Letter Signature & Wax Seal -->
+            <div class="relative mt-10 flex items-end justify-between">
+                <div>
+                    <p class="font-serif italic text-forest text-lg" id="letter-closing">With all my love,</p>
+                    <p class="font-serif font-semibold text-burgundy text-base mt-0.5" id="letter-sender">Yours Always</p>
+                </div>
+
+                <!-- Wax Seal -->
+                <div class="wax-seal w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shrink-0 select-none transform rotate-[-8deg]" aria-hidden="true">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-brass-light/40 flex items-center justify-center">
+                        <span class="font-serif text-brass-light text-lg sm:text-xl font-bold">N</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH SHARE & RESET OPTIONS -->
+    <footer class="relative z-10 border-t border-brass/25 bg-cream/60 py-10 px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+            <p class="font-serif text-forest text-base mb-4">The Museum of Us &bull; Dedicated to Nita</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <button id="open-share-modal-btn" type="button" class="px-4 py-2 rounded-full bg-forest text-ivory text-xs font-medium hover:bg-forest-light transition flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-3.5 h-3.5 text-brass-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                    <span>How to Save &amp; Share</span>
+                </button>
+                <button id="reset-gallery-btn" type="button" class="px-4 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10 transition">
+                    Reset Gallery
+                </button>
+            </div>
+            <p class="text-[11px] text-charcoal/50">
+                Photos are stored locally on your device for complete privacy.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 4. EXHIBIT SPOTLIGHT (LIGHTBOX MODAL) -->
+    <div id="spotlight-modal" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="spotlight-title">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between text-ivory/90 max-w-4xl w-full mx-auto">
+            <span id="spotlight-counter" class="text-xs uppercase tracking-[0.2em] text-brass-light font-medium">Exhibit I</span>
+            <button id="close-spotlight-btn" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-ivory transition" aria-label="Close Spotlight">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Center Artwork + Controls -->
+        <div id="spotlight-swipe-area" class="relative flex-1 flex items-center justify-center my-4 max-w-4xl w-full mx-auto overflow-hidden">
+            <button id="prev-exhibit-btn" type="button" class="hidden sm:flex absolute left-2 z-10 p-3 rounded-full bg-black/40 border border-brass/30 text-ivory hover:bg-black/65 transition" aria-label="Previous exhibit">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <div class="museum-frame max-w-full max-h-[60vh] sm:max-h-[65vh] flex items-center justify-center">
+                <div class="museum-mat p-2 sm:p-3">
+                    <img id="spotlight-image" src="" alt="Exhibit artwork" class="max-h-[52vh] sm:max-h-[58vh] w-auto max-w-full object-contain rounded-[1px]">
+                </div>
+            </div>
+
+            <button id="next-exhibit-btn" type="button" class="hidden sm:flex absolute right-2 z-10 p-3 rounded-full bg-black/40 border border-brass/30 text-ivory hover:bg-black/65 transition" aria-label="Next exhibit">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Plaque Info & Mobile Nav -->
+        <div class="max-w-xl w-full mx-auto text-center text-ivory pb-2">
+            <h3 id="spotlight-title" class="font-serif text-xl sm:text-2xl text-brass-light font-semibold mb-1"></h3>
+            <p id="spotlight-date" class="text-xs uppercase tracking-[0.18em] text-ivory/60 mb-2"></p>
+            <p id="spotlight-description" class="text-sm text-ivory/85 font-light leading-relaxed max-w-md mx-auto"></p>
+            
+            <!-- Mobile Prev/Next buttons -->
+            <div class="flex sm:hidden items-center justify-center gap-6 mt-4">
+                <button id="prev-exhibit-mobile" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs text-brass-light active:bg-white/10">
+                    &larr; Prev
+                </button>
+                <span class="text-[11px] text-ivory/40">Swipe photo</span>
+                <button id="next-exhibit-mobile" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs text-brass-light active:bg-white/10">
+                    Next &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT EXHIBIT PLAQUE MODAL -->
+    <div id="edit-exhibit-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-semibold text-forest">Edit Exhibit Plaque</h3>
+                <button id="close-edit-modal-btn" type="button" class="p-1.5 rounded-full hover:bg-cream text-charcoal/60">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="edit-exhibit-form" class="space-y-4">
+                <input type="hidden" id="edit-exhibit-id">
+                <div>
+                    <label for="edit-title" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Title</label>
+                    <input type="text" id="edit-title" required maxlength="80" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="edit-date" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Date / Location</label>
+                    <input type="text" id="edit-date" maxlength="60" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="edit-description" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Romantic Description</label>
+                    <textarea id="edit-description" rows="4" maxlength="320" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button id="delete-exhibit-btn" type="button" class="text-xs font-medium text-burgundy hover:underline">Delete Exhibit</button>
+                    <div class="flex gap-2">
+                        <button id="cancel-edit-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Save Plaque</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT CHRISTMAS LETTER MODAL -->
+    <div id="edit-letter-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-semibold text-forest">Edit Christmas Letter</h3>
+                <button id="close-letter-modal-btn" type="button" class="p-1.5 rounded-full hover:bg-cream text-charcoal/60">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="edit-letter-form" class="space-y-4">
+                <div>
+                    <label for="input-salutation" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Salutation</label>
+                    <input type="text" id="input-salutation" class="w-full px-3.5 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="input-letter-body" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Your Message</label>
+                    <textarea id="input-letter-body" rows="7" class="w-full px-3.5 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-closing" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Closing</label>
+                        <input type="text" id="input-closing" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="input-sender" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Signed By</label>
+                        <input type="text" id="input-sender" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancel-letter-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Save Letter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SHARE & SAVE GUIDE MODAL -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-xl font-semibold text-forest">How to Save &amp; Share</h3>
+                <button id="close-share-modal-btn" type="button" class="p-1.5 rounded-full hover:bg-cream text-charcoal/60">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-charcoal/85 leading-relaxed">
+                <p>
+                    <strong class="text-forest">1. Private Local Storage:</strong> Any photos you upload and edits you make are saved directly inside this browser using <code class="text-xs bg-cream px-1.5 py-0.5 rounded">localStorage</code>. Nothing is sent to the internet.
+                </p>
+                <p>
+                    <strong class="text-forest">2. Sending via WhatsApp:</strong> You can send this HTML file directly as a WhatsApp document! When Nita opens it on her phone browser, she can view the museum, switch to <em>Curator Mode</em>, and add her favorite photos with you too.
+                </p>
+                <p>
+                    <strong class="text-forest">3. Tip for Hosting:</strong> If you want her to see your uploaded photos instantly on her phone, upload this file to a free static host (like GitHub Pages or Netlify) after embedding your photo URLs, or enjoy adding photos together in person on your phone.
+                </p>
+            </div>
+            <div class="mt-5 text-right">
+                <button id="got-it-share-btn" type="button" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESET CONFIRMATION MODAL (No confirm() used) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-ivory border border-burgundy/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <h3 class="font-serif text-xl font-semibold text-burgundy mb-2">Reset Gallery?</h3>
+            <p class="text-sm text-charcoal/80 mb-6">
+                This will remove all uploaded photos and restore the 4 original starter exhibits and Christmas letter.
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                <button id="confirm-reset-btn" type="button" class="px-5 py-2 rounded-full bg-burgundy text-ivory text-xs font-semibold hover:opacity-90">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-forest text-ivory text-xs font-medium shadow-xl border border-brass/40 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        Saved to museum!
+    </div>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'museum_of_us_nita_v1';
+            const REQUIRED_PIN = '220508';
+            const UNLOCK_SESSION_KEY = 'museum_of_us_unlocked_v1';
+
+            // Starter romantic exhibits
+            const DEFAULT_EXHIBITS = [
+                {
+                    id: 'ex-1',
+                    title: 'Where Our Story Quietly Began',
+                    date: 'The First Meeting',
+                    description: 'Even in the most ordinary moment, your presence turned an everyday place into the beginning of something unforgettable.',
+                    image: null
+                },
+                {
+                    id: 'ex-2',
+                    title: 'The Warmth of August 31st',
+                    date: 'August 31',
+                    description: 'The day we chose each other without hesitation—a reminder that our love is always bigger than any storm.',
+                    image: null
+                },
+                {
+                    id: 'ex-3',
+                    title: 'Our Favorite Monthly Dates',
+                    date: 'Every Month Together',
+                    description: 'Walking side by side in matching colors, laughing over little things, and wishing the day would never end.',
+                    image: null
+                },
+                {
+                    id: 'ex-4',
+                    title: 'My Favorite Notification',
+                    date: 'Every Single Day',
+                    description: 'Hearing your voice and seeing your name light up my screen remains the sweetest comfort in my daily life.',
+                    image: null
+                }
+            ];
+
+            const DEFAULT_LETTER = {
+                salutation: 'My Dearest Nita,',
+                body: `Merry Christmas, my love.\n\nPutting together this little museum made me realize how grateful I am for every single memory we have built—the quiet conversations, the unexpected laughter, and the simple warmth of having you by my side.\n\nThank you for your gentle heart, your patience, and the way you make ordinary days feel worth framing. May this Christmas bring you peace, joy, and the warmth you so effortlessly give to me.\n\nHere is to many more exhibits, more monthly dates, and a lifetime of memories still waiting to be hung on these walls.`,
+                closing: 'With all my love,',
+                sender: 'Yours Always'
+            };
+
+            // App State
+            let state = {
+                exhibits: [],
+                letter: { ...DEFAULT_LETTER },
+                curatorMode: true,
+                snowEnabled: true
+            };
+
+            let pendingUploadExhibitId = null;
+            let currentSpotlightIndex = 0;
+
+            // PIN Lock Screen Logic (6 individual square boxes)
+            const lockScreen = document.getElementById('lock-screen');
+            const pinInputs = Array.from(document.querySelectorAll('#pin-boxes-container .pin-box'));
+            const pinFeedback = document.getElementById('pin-feedback');
+            const pinContainer = document.getElementById('pin-boxes-container');
+            let pinDigits = ['', '', '', '', '', ''];
+            let isPinMasked = true;
+
+            function syncPinBoxesUI() {
+                pinInputs.forEach((input, idx) => {
+                    const digit = pinDigits[idx] || '';
+                    input.value = digit ? (isPinMasked ? '•' : digit) : '';
+                    input.classList.toggle('filled', Boolean(digit));
+                });
+            }
+
+            function clearPinError() {
+                pinFeedback.textContent = '';
+                pinInputs.forEach(input => input.classList.remove('error'));
+            }
+
+            function clearPinInputs(focusFirst = true) {
+                pinDigits = ['', '', '', '', '', ''];
+                clearPinError();
+                syncPinBoxesUI();
+                if (focusFirst && pinInputs[0]) {
+                    pinInputs[0].focus();
+                }
+            }
+
+            function showLockScreen(focusInput = true) {
+                lockScreen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                clearPinInputs(focusInput);
+            }
+
+            function unlockMuseum(withAnimation = true) {
+                try {
+                    sessionStorage.setItem(UNLOCK_SESSION_KEY, '1');
+                } catch (e) {}
+                clearPinError();
+                if (!withAnimation) {
+                    lockScreen.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    return;
+                }
+                lockScreen.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 480);
+            }
+
+            function verifyPin() {
+                const entered = pinDigits.join('');
+                if (entered.length < 6) {
+                    pinFeedback.textContent = 'Please enter all 6 digits.';
+                    return;
+                }
+                if (entered === REQUIRED_PIN) {
+                    showToast('Welcome back to The Museum of Us.');
+                    unlockMuseum(true);
+                } else {
+                    pinFeedback.textContent = 'That passkey isn\u2019t quite right. Try again.';
+                    pinInputs.forEach(input => input.classList.add('error'));
+                    pinContainer.classList.remove('pin-shake');
+                    void pinContainer.offsetWidth;
+                    pinContainer.classList.add('pin-shake');
+                    setTimeout(() => {
+                        pinDigits = ['', '', '', '', '', ''];
+                        syncPinBoxesUI();
+                        pinInputs.forEach(input => input.classList.remove('error'));
+                        if (pinInputs[0]) pinInputs[0].focus();
+                    }, 460);
+                }
+            }
+
+            pinInputs.forEach((input, idx) => {
+                input.addEventListener('focus', () => {
+                    // Place cursor cleanly for mobile keyboards
+                    setTimeout(() => input.setSelectionRange(input.value.length, input.value.length), 0);
+                });
+
+                input.addEventListener('input', (e) => {
+                    clearPinError();
+                    const raw = (e.target.value || '').replace(/\D/g, '');
+                    if (!raw) {
+                        pinDigits[idx] = '';
+                        syncPinBoxesUI();
+                        return;
+                    }
+                    if (raw.length > 1) {
+                        const chars = raw.slice(0, 6 - idx).split('');
+                        chars.forEach((ch, offset) => {
+                            pinDigits[idx + offset] = ch;
+                        });
+                        syncPinBoxesUI();
+                        const nextIdx = Math.min(idx + chars.length, 5);
+                        pinInputs[nextIdx].focus();
+                        if (pinDigits.every(Boolean)) verifyPin();
+                        return;
+                    }
+                    pinDigits[idx] = raw[0];
+                    syncPinBoxesUI();
+                    if (idx < 5) {
+                        pinInputs[idx + 1].focus();
+                    }
+                    if (pinDigits.every(Boolean)) {
+                        verifyPin();
+                    }
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace') {
+                        e.preventDefault();
+                        clearPinError();
+                        if (pinDigits[idx]) {
+                            pinDigits[idx] = '';
+                            syncPinBoxesUI();
+                        } else if (idx > 0) {
+                            pinDigits[idx - 1] = '';
+                            syncPinBoxesUI();
+                            pinInputs[idx - 1].focus();
+                        }
+                    } else if (e.key === 'ArrowLeft' && idx > 0) {
+                        pinInputs[idx - 1].focus();
+                    } else if (e.key === 'ArrowRight' && idx < 5) {
+                        pinInputs[idx + 1].focus();
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        verifyPin();
+                    }
+                });
+
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    clearPinError();
+                    const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+                    const digits = text.replace(/\D/g, '').slice(0, 6).split('');
+                    if (!digits.length) return;
+                    pinDigits = ['', '', '', '', '', ''];
+                    digits.forEach((d, i) => { pinDigits[i] = d; });
+                    syncPinBoxesUI();
+                    const targetIdx = Math.min(digits.length, 5);
+                    pinInputs[targetIdx].focus();
+                    if (digits.length === 6) {
+                        verifyPin();
+                    }
+                });
+            });
+
+            document.getElementById('toggle-mask-btn').addEventListener('click', (e) => {
+                isPinMasked = !isPinMasked;
+                e.currentTarget.textContent = isPinMasked ? 'Show Digits' : 'Hide Digits';
+                syncPinBoxesUI();
+            });
+
+            document.getElementById('clear-pin-btn').addEventListener('click', () => {
+                clearPinInputs(true);
+            });
+
+            document.getElementById('unlock-pin-btn').addEventListener('click', verifyPin);
+
+            document.getElementById('lock-museum-btn').addEventListener('click', () => {
+                try {
+                    sessionStorage.removeItem(UNLOCK_SESSION_KEY);
+                } catch (e) {}
+                showLockScreen(true);
+                showToast('Museum locked.');
+            });
+
+            // Load from localStorage
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0) {
+                            state.exhibits = parsed.exhibits;
+                        } else {
+                            state.exhibits = structuredClone(DEFAULT_EXHIBITS);
+                        }
+                        state.letter = parsed.letter ? { ...DEFAULT_LETTER, ...parsed.letter } : { ...DEFAULT_LETTER };
+                        // Default to Curator Mode if no photos uploaded yet
+                        const hasAnyPhoto = state.exhibits.some(ex => Boolean(ex.image));
+                        state.curatorMode = typeof parsed.curatorMode === 'boolean' ? parsed.curatorMode : !hasAnyPhoto;
+                    } else {
+                        state.exhibits = structuredClone(DEFAULT_EXHIBITS);
+                        state.letter = { ...DEFAULT_LETTER };
+                        state.curatorMode = true;
+                    }
+                } catch (e) {
+                    console.warn('Could not load saved gallery:', e);
+                    state.exhibits = structuredClone(DEFAULT_EXHIBITS);
+                    state.letter = { ...DEFAULT_LETTER };
+                    state.curatorMode = true;
+                }
+            }
+
+            // Save to localStorage with graceful quota handling
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        exhibits: state.exhibits,
+                        letter: state.letter,
+                        curatorMode: state.curatorMode
+                    }));
+                } catch (e) {
+                    console.error('Storage quota exceeded:', e);
+                    showToast('Storage full! Try using fewer or smaller photos.', true);
+                }
+            }
+
+            // Helper: Roman numerals for Exhibit Numbers
+            function toRoman(num) {
+                const map = [
+                    [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+                    [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+                ];
+                let n = num, result = '';
+                for (const [val, sym] of map) {
+                    while (n >= val) { result += sym; n -= val; }
+                }
+                return result || String(num);
+            }
+
+            // Toast notification helper
+            let toastTimer = null;
+            function showToast(msg, isError = false) {
+                const toast = document.getElementById('toast');
+                toast.textContent = msg;
+                toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-ivory text-xs font-medium shadow-xl border transition-all duration-300 ${
+                    isError ? 'bg-burgundy border-brass-light/50' : 'bg-forest border-brass/40'
+                } opacity-100 translate-y-0`;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                }, 2600);
+            }
+
+            // Update UI Mode (Curator vs Visitor)
+            function updateModeUI() {
+                const btn = document.getElementById('mode-toggle-btn');
+                const dot = document.getElementById('mode-dot');
+                const label = document.getElementById('mode-label');
+                const banner = document.getElementById('curator-banner');
+                const addWrapper = document.getElementById('add-exhibit-wrapper');
+                const editLetterBtn = document.getElementById('edit-letter-btn');
+
+                if (state.curatorMode) {
+                    btn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5 border border-brass bg-forest text-ivory transition shadow-sm';
+                    dot.className = 'w-2 h-2 rounded-full bg-brass-light animate-pulse';
+                    label.textContent = 'Curator Mode';
+                    banner.classList.remove('hidden');
+                    addWrapper.classList.remove('hidden');
+                    editLetterBtn.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-full text-xs font-medium tracking-wide flex items-center gap-1.5 border border-brass/40 bg-cream text-forest hover:bg-brass/15 transition shadow-sm';
+                    dot.className = 'w-2 h-2 rounded-full bg-forest';
+                    label.textContent = 'Visitor Mode';
+                    banner.classList.add('hidden');
+                    addWrapper.classList.add('hidden');
+                    editLetterBtn.classList.add('hidden');
+                }
+            }
+
+            // Render Museum Exhibits
+            function renderExhibits() {
+                const grid = document.getElementById('exhibits-grid');
+                grid.innerHTML = '';
+
+                state.exhibits.forEach((ex, index) => {
+                    const roman = toRoman(index + 1);
+                    const article = document.createElement('article');
+                    article.className = 'flex flex-col fade-up visible';
+
+                    const hasImage = Boolean(ex.image);
+
+                    article.innerHTML = `
+                        <!-- Ornate Gold Frame -->
+                        <div class="museum-frame cursor-pointer" data-action="spotlight" data-index="${index}">
+                            <div class="museum-mat">
+                                <div class="artwork-window flex items-center justify-center">
+                                    ${hasImage ? `
+                                        <img src="${ex.image}" alt="${escapeHtml(ex.title)}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]">
+                                    ` : `
+                                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#F5EFE6] to-[#EAE1D3]">
+                                            <svg class="w-10 h-10 text-brass/70 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                <polyline points="21 15 16 10 5 21"/>
+                                            </svg>
+                                            <p class="font-serif italic text-forest/80 text-sm mb-1">Awaiting our photograph</p>
+                                            <p class="text-[11px] text-charcoal/55">Tap to upload a memory</p>
+                                        </div>
+                                    `}
+
+                                    <!-- Curator Mode Upload Overlay Button -->
+                                    ${state.curatorMode ? `
+                                        <button type="button" data-action="upload" data-id="${ex.id}" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-forest/90 text-ivory text-xs font-medium tracking-wide border border-brass/50 shadow-lg backdrop-blur-sm hover:bg-forest active:scale-95 transition flex items-center gap-1.5 whitespace-nowrap">
+                                            <svg class="w-3.5 h-3.5 text-brass-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                            </svg>
+                                            <span>${hasImage ? 'Change Photo' : 'Tap to Upload Photo'}</span>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Museum Plaque -->
+                        <div class="museum-plaque mt-4 mx-2 sm:mx-4 p-4 sm:p-5 rounded-sm text-center relative">
+                            <div class="flex items-center justify-center gap-2 mb-1.5">
+                                <span class="w-4 h-[1px] bg-brass/60"></span>
+                                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold">Exhibit ${roman}</span>
+                                <span class="w-4 h-[1px] bg-brass/60"></span>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-semibold text-forest leading-snug">${escapeHtml(ex.title)}</h3>
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-burgundy/80 mt-1 mb-2.5">${escapeHtml(ex.date || '')}</p>
+                            <p class="text-sm text-charcoal/80 leading-relaxed font-light">${escapeHtml(ex.description || '')}</p>
+
+                            ${state.curatorMode ? `
+                                <div class="mt-4 pt-3 border-t border-brass/20 flex items-center justify-center gap-2">
+                                    <button type="button" data-action="edit" data-id="${ex.id}" class="px-3.5 py-1.5 rounded-full border border-brass/50 bg-ivory text-forest text-xs font-medium hover:bg-brass/15 transition flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/>
+                                        </svg>
+                                        <span>Edit Plaque</span>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    grid.appendChild(article);
+                });
+            }
+
+            // Render Christmas Letter
+            function renderLetter() {
+                document.getElementById('letter-salutation').textContent = state.letter.salutation;
+                document.getElementById('letter-body').textContent = state.letter.body;
+                document.getElementById('letter-closing').textContent = state.letter.closing;
+                document.getElementById('letter-sender').textContent = state.letter.sender;
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // Compress uploaded image on a hidden canvas so multiple fit in localStorage
+            function compressImage(file, maxSize = 1000, quality = 0.78) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('Failed to read image'));
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error('Failed to load image'));
+                        img.onload = () => {
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > maxSize || height > maxSize) {
+                                if (width >= height) {
+                                    height = Math.round((height * maxSize) / width);
+                                    width = maxSize;
+                                } else {
+                                    width = Math.round((width * maxSize) / height);
+                                    height = maxSize;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, width, height);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // Delegate clicks inside exhibits grid
+            document.getElementById('exhibits-grid').addEventListener('click', (e) => {
+                const uploadBtn = e.target.closest('[data-action="upload"]');
+                if (uploadBtn) {
+                    e.stopPropagation();
+                    pendingUploadExhibitId = uploadBtn.getAttribute('data-id');
+                    const input = document.getElementById('global-photo-input');
+                    input.value = '';
+                    input.click();
+                    return;
+                }
+
+                const editBtn = e.target.closest('[data-action="edit"]');
+                if (editBtn) {
+                    e.stopPropagation();
+                    openEditModal(editBtn.getAttribute('data-id'));
+                    return;
+                }
+
+                const frame = e.target.closest('[data-action="spotlight"]');
+                if (frame) {
+                    const idx = parseInt(frame.getAttribute('data-index'), 10);
+                    const ex = state.exhibits[idx];
+                    if (ex && ex.image) {
+                        openSpotlight(idx);
+                    } else if (state.curatorMode && ex) {
+                        // In Curator Mode, tapping an empty frame prompts upload directly
+                        pendingUploadExhibitId = ex.id;
+                        const input = document.getElementById('global-photo-input');
+                        input.value = '';
+                        input.click();
+                    } else {
+                        showToast('Switch to Curator Mode to upload a photo here.');
+                    }
+                }
+            });
+
+            // Handle File Input Change
+            document.getElementById('global-photo-input').addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !pendingUploadExhibitId) return;
+
+                try {
+                    showToast('Framing your photo...');
+                    const compressed = await compressImage(file);
+                    const target = state.exhibits.find(ex => ex.id === pendingUploadExhibitId);
+                    if (target) {
+                        target.image = compressed;
+                        saveState();
+                        renderExhibits();
+                        showToast('Photo framed in the museum!');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('Could not process that image.', true);
+                } finally {
+                    pendingUploadExhibitId = null;
+                }
+            });
+
+            // Mode Toggle
+            function toggleMode() {
+                state.curatorMode = !state.curatorMode;
+                saveState();
+                updateModeUI();
+                renderExhibits();
+                showToast(state.curatorMode ? 'Curator Mode enabled' : 'Visitor Mode enabled');
+            }
+            document.getElementById('mode-toggle-btn').addEventListener('click', toggleMode);
+            document.getElementById('switch-visitor-inline').addEventListener('click', toggleMode);
+
+            // Add New Exhibit
+            document.getElementById('add-exhibit-btn').addEventListener('click', () => {
+                const newExhibit = {
+                    id: 'ex-' + Date.now(),
+                    title: 'A New Memory Together',
+                    date: 'Date / Location',
+                    description: 'Write a short note about why this moment means so much to you.',
+                    image: null
+                };
+                state.exhibits.push(newExhibit);
+                saveState();
+                renderExhibits();
+                showToast('New exhibit added!');
+                openEditModal(newExhibit.id);
+            });
+
+            // Edit Plaque Modal
+            const editModal = document.getElementById('edit-exhibit-modal');
+            function openEditModal(id) {
+                const ex = state.exhibits.find(item => item.id === id);
+                if (!ex) return;
+                document.getElementById('edit-exhibit-id').value = ex.id;
+                document.getElementById('edit-title').value = ex.title;
+                document.getElementById('edit-date').value = ex.date || '';
+                document.getElementById('edit-description').value = ex.description || '';
+                editModal.classList.remove('hidden');
+            }
+            function closeEditModal() { editModal.classList.add('hidden'); }
+            document.getElementById('close-edit-modal-btn').addEventListener('click', closeEditModal);
+            document.getElementById('cancel-edit-btn').addEventListener('click', closeEditModal);
+
+            document.getElementById('edit-exhibit-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('edit-exhibit-id').value;
+                const ex = state.exhibits.find(item => item.id === id);
+                if (!ex) return;
+                ex.title = document.getElementById('edit-title').value.trim() || 'Untitled Exhibit';
+                ex.date = document.getElementById('edit-date').value.trim();
+                ex.description = document.getElementById('edit-description').value.trim();
+                saveState();
+                renderExhibits();
+                closeEditModal();
+                showToast('Plaque updated!');
+            });
+
+            document.getElementById('delete-exhibit-btn').addEventListener('click', () => {
+                if (state.exhibits.length <= 1) {
+                    showToast('The museum needs at least one exhibit.', true);
+                    return;
+                }
+                const id = document.getElementById('edit-exhibit-id').value;
+                state.exhibits = state.exhibits.filter(item => item.id !== id);
+                saveState();
+                renderExhibits();
+                closeEditModal();
+                showToast('Exhibit removed.');
+            });
+
+            // Edit Christmas Letter Modal
+            const letterModal = document.getElementById('edit-letter-modal');
+            document.getElementById('edit-letter-btn').addEventListener('click', () => {
+                document.getElementById('input-salutation').value = state.letter.salutation;
+                document.getElementById('input-letter-body').value = state.letter.body;
+                document.getElementById('input-closing').value = state.letter.closing;
+                document.getElementById('input-sender').value = state.letter.sender;
+                letterModal.classList.remove('hidden');
+            });
+            function closeLetterModal() { letterModal.classList.add('hidden'); }
+            document.getElementById('close-letter-modal-btn').addEventListener('click', closeLetterModal);
+            document.getElementById('cancel-letter-btn').addEventListener('click', closeLetterModal);
+
+            document.getElementById('edit-letter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.letter.salutation = document.getElementById('input-salutation').value.trim() || 'My Dearest Nita,';
+                state.letter.body = document.getElementById('input-letter-body').value;
+                state.letter.closing = document.getElementById('input-closing').value.trim() || 'With all my love,';
+                state.letter.sender = document.getElementById('input-sender').value.trim() || 'Yours Always';
+                saveState();
+                renderLetter();
+                closeLetterModal();
+                showToast('Christmas letter saved!');
+            });
+
+            // Spotlight Lightbox Modal + Swipe Support
+            const spotlightModal = document.getElementById('spotlight-modal');
+            function getUploadedIndices() {
+                return state.exhibits
+                    .map((ex, i) => ex.image ? i : -1)
+                    .filter(i => i !== -1);
+            }
+
+            function openSpotlight(index) {
+                currentSpotlightIndex = index;
+                updateSpotlightContent();
+                spotlightModal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    spotlightModal.classList.remove('opacity-0');
+                });
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSpotlight() {
+                spotlightModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    spotlightModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 260);
+            }
+
+            function updateSpotlightContent() {
+                const ex = state.exhibits[currentSpotlightIndex];
+                if (!ex || !ex.image) return;
+                document.getElementById('spotlight-counter').textContent = `Exhibit ${toRoman(currentSpotlightIndex + 1)}`;
+                document.getElementById('spotlight-image').src = ex.image;
+                document.getElementById('spotlight-title').textContent = ex.title;
+                document.getElementById('spotlight-date').textContent = ex.date || '';
+                document.getElementById('spotlight-description').textContent = ex.description || '';
+            }
+
+            function navigateSpotlight(direction) {
+                const indices = getUploadedIndices();
+                if (indices.length <= 1) return;
+                const pos = indices.indexOf(currentSpotlightIndex);
+                const nextPos = (pos + direction + indices.length) % indices.length;
+                currentSpotlightIndex = indices[nextPos];
+                updateSpotlightContent();
+            }
+
+            document.getElementById('close-spotlight-btn').addEventListener('click', closeSpotlight);
+            document.getElementById('prev-exhibit-btn').addEventListener('click', () => navigateSpotlight(-1));
+            document.getElementById('next-exhibit-btn').addEventListener('click', () => navigateSpotlight(1));
+            document.getElementById('prev-exhibit-mobile').addEventListener('click', () => navigateSpotlight(-1));
+            document.getElementById('next-exhibit-mobile').addEventListener('click', () => navigateSpotlight(1));
+
+            // Keyboard support for Spotlight
+            document.addEventListener('keydown', (e) => {
+                if (spotlightModal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeSpotlight();
+                if (e.key === 'ArrowLeft') navigateSpotlight(-1);
+                if (e.key === 'ArrowRight') navigateSpotlight(1);
+            });
+
+            // Touch Swipe support for Spotlight
+            let touchStartX = 0;
+            const swipeArea = document.getElementById('spotlight-swipe-area');
+            swipeArea.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            swipeArea.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    navigateSpotlight(diff > 0 ? -1 : 1);
+                }
+            }, { passive: true });
+
+            // Share & Save Modal
+            const shareModal = document.getElementById('share-modal');
+            document.getElementById('open-share-modal-btn').addEventListener('click', () => shareModal.classList.remove('hidden'));
+            document.getElementById('close-share-modal-btn').addEventListener('click', () => shareModal.classList.add('hidden'));
+            document.getElementById('got-it-share-btn').addEventListener('click', () => shareModal.classList.add('hidden'));
+
+            // Reset Gallery Modal
+            const resetModal = document.getElementById('reset-modal');
+            document.getElementById('reset-gallery-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+            document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.add('hidden'));
+            document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                state.exhibits = structuredClone(DEFAULT_EXHIBITS);
+                state.letter = { ...DEFAULT_LETTER };
+                state.curatorMode = true;
+                updateModeUI();
+                renderExhibits();
+                renderLetter();
+                resetModal.classList.add('hidden');
+                showToast('Gallery reset to original.');
+            });
+
+            // Subtle Falling Snow Canvas
+            const snowCanvas = document.getElementById('snow-canvas');
+            const snowCtx = snowCanvas.getContext('2d');
+            let snowflakes = [];
+            let snowAnimId = null;
+
+            function resizeSnow() {
+                snowCanvas.width = window.innerWidth;
+                snowCanvas.height = window.innerHeight;
+            }
+
+            function initSnow() {
+                resizeSnow();
+                const count = Math.min(48, Math.floor(window.innerWidth / 22));
+                snowflakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.2 + 0.8,
+                    speed: Math.random() * 0.6 + 0.25,
+                    drift: (Math.random() - 0.5) * 0.35,
+                    opacity: Math.random() * 0.45 + 0.2
+                }));
+            }
+
+            function drawSnow() {
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                for (const f of snowflakes) {
+                    snowCtx.beginPath();
+                    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(197, 160, 89, ${f.opacity * 0.65})`;
+                    snowCtx.fill();
+
+                    f.y += f.speed;
+                    f.x += f.drift + Math.sin(f.y * 0.01) * 0.15;
+
+                    if (f.y > snowCanvas.height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * snowCanvas.width;
+                    }
+                    if (f.x > snowCanvas.width + 5) f.x = -5;
+                    if (f.x < -5) f.x = snowCanvas.width + 5;
+                }
+                if (state.snowEnabled) {
+                    snowAnimId = requestAnimationFrame(drawSnow);
+                }
+            }
+
+            document.getElementById('snow-toggle-btn').addEventListener('click', () => {
+                state.snowEnabled = !state.snowEnabled;
+                if (state.snowEnabled) {
+                    snowCanvas.style.opacity = '0.85';
+                    drawSnow();
+                    showToast('Snowfall enabled');
+                } else {
+                    snowCanvas.style.opacity = '0';
+                    cancelAnimationFrame(snowAnimId);
+                    showToast('Snowfall paused');
+                }
+            });
+
+            window.addEventListener('resize', resizeSnow);
+
+            // Intersection Observer for subtle fade-up reveals
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            // Boot app on load
+            window.addEventListener('load', () => {
+                loadState();
+                updateModeUI();
+                renderExhibits();
+                renderLetter();
+                document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+                initSnow();
+                drawSnow();
+
+                let alreadyUnlocked = false;
+                try {
+                    alreadyUnlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1';
+                } catch (e) {}
+
+                if (alreadyUnlocked) {
+                    unlockMuseum(false);
+                } else {
+                    showLockScreen(false);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
