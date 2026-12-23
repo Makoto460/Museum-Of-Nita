@@ -302,6 +302,10 @@
                     </select>
                 </div>
                 <div>
+                    <label for="edit-exhibit-image" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Image URL / Repo Path</label>
+                    <input type="text" id="edit-exhibit-image" placeholder="./1.jpg or https://..." class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
                     <label for="edit-exhibit-caption" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1" data-i18n="labelCaption">Caption</label>
                     <textarea id="edit-exhibit-caption" rows="3" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm"></textarea>
                 </div>
@@ -459,15 +463,17 @@
         let cloudUser = null;
         let cloudUnsubscribe = null;
         let isApplyingRemoteSnapshot = false;
-
-        function normalizeExhibit(ex = {}) {
+        function normalizeExhibit(ex = {}, idx = 0) {
+            const num = idx + 1;
+            const autoRepoPath = `./${num}.jpg`;
+            const isPlaceholder = !ex.image || ex.image.startsWith('https://placehold.co/');
             return {
                 id: ex.id || ('ex-' + Math.random().toString(36).slice(2, 8)),
                 title: ex.title || 'Untitled Memory',
                 date: ex.date || '',
                 orientation: ex.orientation === 'portrait' ? 'portrait' : 'horizontal',
                 caption: ex.caption || '',
-                image: ex.image || 'https://placehold.co/800x600/1B3529/D9BE80?text=Photo'
+                image: isPlaceholder ? autoRepoPath : ex.image
             };
         }
 
@@ -503,16 +509,26 @@
         async function pushStateToCloud() {
             if (!cloudDb || !cloudUser || isApplyingRemoteSnapshot) return;
             try {
+                const exhibitsJson = JSON.stringify(state.exhibits);
+                const approxBytes = new Blob([exhibitsJson]).size;
+                if (approxBytes > 950000) {
+                    const mb = (approxBytes / (1024 * 1024)).toFixed(2);
+                    updateCloudStatusUI('error', `Gallery size (${mb} MB) exceeds Firestore's 1 MB limit.`);
+                    showToast(`Sync limit reached (${mb} MB / 1 MB max). Try fewer or smaller photos.`, true);
+                    return;
+                }
                 const museumRef = doc(cloudDb, 'museums', cloudRoomId);
                 await setDoc(museumRef, {
-                    exhibitsJson: JSON.stringify(state.exhibits),
+                    exhibitsJson,
                     letter: { ...state.letter },
                     updatedAt: Date.now()
                 }, { merge: true });
                 updateCloudStatusUI('synced');
             } catch (err) {
                 console.error('Cloud sync write error:', err);
-                updateCloudStatusUI('error', 'Could not push update to Firestore.');
+                const msg = err?.message || 'Could not push update to Firestore.';
+                updateCloudStatusUI('error', msg);
+                showToast(`Cloud sync error: ${msg}`, true);
             }
         }
 
@@ -529,7 +545,7 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0) {
-                        state.exhibits = parsed.exhibits.map(normalizeExhibit);
+                        state.exhibits = parsed.exhibits.map((item, idx) => normalizeExhibit(item, idx));
                     }
                     if (parsed.letter && typeof parsed.letter === 'object') {
                         state.letter = { ...DEFAULT_LETTER, ...parsed.letter };
@@ -545,7 +561,7 @@
             state.curatorMode = false;
         }
 
-        function compressImageFile(file, maxDim = 900, quality = 0.68) {
+        function compressImageFile(file, maxDim = 760, quality = 0.58) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('File read error'));
@@ -660,7 +676,7 @@
                     }
                     isApplyingRemoteSnapshot = true;
                     if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
-                        state.exhibits = remoteExhibits.map(normalizeExhibit);
+                        state.exhibits = remoteExhibits.map((item, idx) => normalizeExhibit(item, idx));
                     }
                     if (data.letter && typeof data.letter === 'object') {
                         state.letter = { ...DEFAULT_LETTER, ...data.letter };
@@ -925,7 +941,7 @@
             const grid = document.getElementById('gallery-grid');
             grid.innerHTML = '';
             state.exhibits.forEach((rawEx, idx) => {
-                const ex = normalizeExhibit(rawEx);
+                const ex = normalizeExhibit(rawEx, idx);
                 const isPortrait = ex.orientation === 'portrait';
                 const aspectClass = isPortrait ? 'aspect-[3/4] max-w-[320px] mx-auto' : 'aspect-[4/3] w-full';
                 const orientationLabel = isPortrait ? t('framePortrait') : t('frameHorizontal');
@@ -935,7 +951,7 @@
                 card.innerHTML = `
                     <div class="museum-frame group cursor-pointer ${isPortrait ? 'max-w-[340px] w-full mx-auto' : 'w-full'}" data-open-spotlight="${idx}">
                         <div class="museum-mat relative overflow-hidden ${aspectClass} bg-cream">
-                            <img src="${ex.image}" alt="${ex.title}" class="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1B3529/D9BE80?text=Photo'">
+                            <img src="${ex.image}" alt="${ex.title}" class="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1B3529/D9BE80?text=Memory+${String(idx + 1).padStart(2, '0')}'">
                         </div>
                     </div>
                     <div class="mt-4 px-2 text-center">
@@ -1058,7 +1074,7 @@
         function openSpotlight(index) {
             if (!state.exhibits.length) return;
             currentSpotlightIndex = (index + state.exhibits.length) % state.exhibits.length;
-            const ex = normalizeExhibit(state.exhibits[currentSpotlightIndex]);
+            const ex = normalizeExhibit(state.exhibits[currentSpotlightIndex], currentSpotlightIndex);
             document.getElementById('spotlight-img').src = ex.image;
             document.getElementById('spotlight-num').textContent = `${t('exhibitBadge')} ${String(currentSpotlightIndex + 1).padStart(2, '0')} ${t('spotlightOf')} ${state.exhibits.length}${ex.date ? ' · ' + ex.date : ''}`;
             document.getElementById('spotlight-title').textContent = ex.title;
@@ -1074,13 +1090,14 @@
         // Edit Exhibit Modal
         const editExhibitModal = document.getElementById('edit-exhibit-modal');
         function openEditExhibitModal(id) {
-            const ex = state.exhibits.find(item => item.id === id);
-            if (!ex) return;
-            const norm = normalizeExhibit(ex);
+            const idx = state.exhibits.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            const norm = normalizeExhibit(state.exhibits[idx], idx);
             document.getElementById('edit-exhibit-id').value = norm.id;
             document.getElementById('edit-exhibit-title').value = norm.title;
             document.getElementById('edit-exhibit-date').value = norm.date || '';
             document.getElementById('edit-exhibit-orientation').value = norm.orientation;
+            document.getElementById('edit-exhibit-image').value = norm.image && !norm.image.startsWith('data:') ? norm.image : '';
             document.getElementById('edit-exhibit-caption').value = norm.caption || '';
             editExhibitModal.classList.remove('modal-hidden');
         }
@@ -1094,6 +1111,8 @@
                 ex.title = document.getElementById('edit-exhibit-title').value.trim();
                 ex.date = document.getElementById('edit-exhibit-date').value.trim();
                 ex.orientation = document.getElementById('edit-exhibit-orientation').value === 'portrait' ? 'portrait' : 'horizontal';
+                const customImg = document.getElementById('edit-exhibit-image').value.trim();
+                if (customImg) ex.image = customImg;
                 ex.caption = document.getElementById('edit-exhibit-caption').value.trim();
                 saveState();
                 renderExhibits();
@@ -1139,13 +1158,14 @@
         // Add Exhibit Frame
         document.getElementById('add-exhibit-btn').addEventListener('click', () => {
             const newId = 'ex-' + Date.now();
+            const nextNum = state.exhibits.length + 1;
             state.exhibits.push({
                 id: newId,
                 title: 'New Memory',
-                date: 'New Chapter',
+                date: `Chapter ${String(nextNum).padStart(2, '0')}`,
                 orientation: 'horizontal',
                 caption: 'Click Edit Plaque, toggle Frame orientation, or Upload Photo in Curator Mode.',
-                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
+                image: `./${nextNum}.jpg`
             });
             saveState();
             renderExhibits();
