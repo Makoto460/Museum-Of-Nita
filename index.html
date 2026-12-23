@@ -165,7 +165,7 @@
                         <span class="hidden sm:inline">Lock Museum</span>
                     </button>
 
-                    <!-- Cloud Sync Status / Setup Button -->
+                    <!-- Cloud Sync Status Pill (Locked / Non-clickable) -->
                     <button id="cloud-status-btn" type="button" disabled aria-disabled="true" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest cursor-default select-none text-xs font-medium flex items-center gap-1.5" title="Cloud Sync is locked">
                         <span id="cloud-dot" class="w-2 h-2 rounded-full bg-brass-dark"></span>
                         <span id="cloud-label" class="hidden md:inline">Local Only</span>
@@ -202,7 +202,7 @@
                     </div>
                     <div>
                         <p class="text-sm font-semibold text-brass-light">Curator Mode Active</p>
-                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos into any frame and personalize each plaque. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
+                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -212,7 +212,7 @@
             </div>
 
             <!-- Exhibits Grid -->
-            <section id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 mb-16"></section>
+            <section id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start mb-16"></section>
 
             <!-- Christmas Letter Section -->
             <section class="max-w-3xl mx-auto fade-up">
@@ -274,7 +274,7 @@
         </div>
     </div>
 
-    <!-- EDIT EXHIBIT PLAQUE MODAL -->
+    <!-- EDIT EXHIBIT PLAQUE & ORIENTATION MODAL -->
     <div id="edit-exhibit-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <h3 class="font-serif text-2xl font-semibold text-forest mb-4">Edit Exhibit Plaque</h3>
@@ -287,6 +287,13 @@
                 <div>
                     <label for="edit-exhibit-date" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Date / Tag</label>
                     <input type="text" id="edit-exhibit-date" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="edit-exhibit-orientation" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Frame Orientation</label>
+                    <select id="edit-exhibit-orientation" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-sm text-forest">
+                        <option value="horizontal">Horizontal (Landscape 4:3)</option>
+                        <option value="portrait">Portrait (Vertical 3:4)</option>
+                    </select>
                 </div>
                 <div>
                     <label for="edit-exhibit-caption" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Caption</label>
@@ -410,6 +417,7 @@
                 id: 'ex-1',
                 title: 'Where Our Story Began',
                 date: 'First Chapter',
+                orientation: 'horizontal',
                 caption: 'The moment everything quietly shifted and life became warmer.',
                 image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo+1'
             },
@@ -417,6 +425,7 @@
                 id: 'ex-2',
                 title: 'August 31st',
                 date: 'Our Anniversary',
+                orientation: 'horizontal',
                 caption: 'The day we chose each other over pride and never looked back.',
                 image: 'https://placehold.co/800x600/6E222A/FAF7F2?text=Upload+Photo+2'
             },
@@ -424,13 +433,15 @@
                 id: 'ex-3',
                 title: 'Your Favorite Smile',
                 date: 'Exhibit III',
+                orientation: 'portrait',
                 caption: 'The quiet joy that turns every ordinary day into something rare.',
-                image: 'https://placehold.co/800x600/284C3B/FAF7F2?text=Upload+Photo+3'
+                image: 'https://placehold.co/600x800/284C3B/FAF7F2?text=Upload+Photo+3'
             },
             {
                 id: 'ex-4',
                 title: 'Little Monthly Dates',
                 date: 'Tradition',
+                orientation: 'horizontal',
                 caption: 'One full day each month—matching outfits, shared coffee, and unhurried laughter.',
                 image: 'https://placehold.co/800x600/8C6B2C/FAF7F2?text=Upload+Photo+4'
             },
@@ -438,6 +449,7 @@
                 id: 'ex-5',
                 title: 'Our Sanctuary',
                 date: 'Home',
+                orientation: 'horizontal',
                 caption: 'Home is no longer a place on a map; it is wherever you are.',
                 image: 'https://placehold.co/800x600/1B3529/FAF7F2?text=Upload+Photo+5'
             },
@@ -445,6 +457,7 @@
                 id: 'ex-6',
                 title: 'Looking Ahead',
                 date: 'Future',
+                orientation: 'horizontal',
                 caption: 'Here is to every Christmas, every morning coffee, and every year to come.',
                 image: 'https://placehold.co/800x600/6E222A/D9BE80?text=Upload+Photo+6'
             }
@@ -495,18 +508,18 @@
             if (status === 'synced') {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
                 label.textContent = 'Live Sync';
-                if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, plaque, and letter update syncs with Nita.`;
+                if (note) note.textContent = `Live Cloud Sync active (Room: ${cloudRoomId}). Every photo, frame orientation, plaque, and letter update syncs with Nita.`;
             } else if (status === 'connecting') {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
                 label.textContent = 'Syncing...';
             } else if (status === 'error') {
                 dot.className = 'w-2 h-2 rounded-full bg-burgundy';
                 label.textContent = 'Sync Error';
-                if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache—tap Sync Error to check config.';
+                if (note) note.textContent = detailText || 'Cloud sync had an issue. Showing local cache.';
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-brass-dark';
                 label.textContent = 'Local Only';
-                if (note) note.textContent = 'Upload photos into any frame and personalize each plaque. Tap "Local Only" to enable Cloud Sync.';
+                if (note) note.textContent = 'Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques.';
             }
         }
 
@@ -580,7 +593,7 @@
                         }
                         isApplyingRemoteSnapshot = true;
                         if (Array.isArray(remoteExhibits) && remoteExhibits.length > 0) {
-                            state.exhibits = remoteExhibits;
+                            state.exhibits = remoteExhibits.map(normalizeExhibit);
                         }
                         if (data.letter && typeof data.letter === 'object') {
                             state.letter = { ...DEFAULT_LETTER, ...data.letter };
@@ -635,19 +648,33 @@
             showToast('Switched to Local Only mode.');
         }
 
+        function normalizeExhibit(ex) {
+            const orientation = ex && ex.orientation === 'portrait' ? 'portrait' : 'horizontal';
+            return {
+                id: ex.id || ('ex-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                title: ex.title || 'Untitled Memory',
+                date: ex.date || '',
+                orientation,
+                caption: ex.caption || '',
+                image: ex.image || 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
+            };
+        }
+
         // Local Storage
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    state.exhibits = Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0 ? parsed.exhibits : DEFAULT_EXHIBITS.map(e => ({ ...e }));
+                    state.exhibits = Array.isArray(parsed.exhibits) && parsed.exhibits.length > 0
+                        ? parsed.exhibits.map(normalizeExhibit)
+                        : DEFAULT_EXHIBITS.map(normalizeExhibit);
                     state.letter = parsed.letter ? { ...DEFAULT_LETTER, ...parsed.letter } : { ...DEFAULT_LETTER };
                     state.curatorMode = false; // Always start in Visitor Mode on load
                     return;
                 }
             } catch (_) {}
-            state.exhibits = DEFAULT_EXHIBITS.map(e => ({ ...e }));
+            state.exhibits = DEFAULT_EXHIBITS.map(normalizeExhibit);
             state.letter = { ...DEFAULT_LETTER };
             state.curatorMode = false;
         }
@@ -708,12 +735,17 @@
         function renderExhibits() {
             const grid = document.getElementById('gallery-grid');
             grid.innerHTML = '';
-            state.exhibits.forEach((ex, idx) => {
+            state.exhibits.forEach((rawEx, idx) => {
+                const ex = normalizeExhibit(rawEx);
+                const isPortrait = ex.orientation === 'portrait';
+                const aspectClass = isPortrait ? 'aspect-[3/4] max-w-[320px] mx-auto' : 'aspect-[4/3] w-full';
+                const orientationLabel = isPortrait ? 'Portrait' : 'Horizontal';
+
                 const card = document.createElement('article');
                 card.className = 'flex flex-col fade-up visible';
                 card.innerHTML = `
-                    <div class="museum-frame group cursor-pointer" data-open-spotlight="${idx}">
-                        <div class="museum-mat relative overflow-hidden aspect-[4/3] bg-cream">
+                    <div class="museum-frame group cursor-pointer ${isPortrait ? 'max-w-[340px] w-full mx-auto' : 'w-full'}" data-open-spotlight="${idx}">
+                        <div class="museum-mat relative overflow-hidden ${aspectClass} bg-cream">
                             <img src="${ex.image}" alt="${ex.title}" class="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1B3529/D9BE80?text=Photo'">
                         </div>
                     </div>
@@ -724,6 +756,7 @@
                         ${state.curatorMode ? `
                             <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
                                 <button type="button" data-upload-id="${ex.id}" class="px-3 py-1 rounded-full bg-forest text-ivory text-[11px] font-medium hover:bg-forest-light">Upload Photo</button>
+                                <button type="button" data-orientation-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/60 bg-cream/80 text-forest text-[11px] font-medium hover:bg-brass/20" title="Switch frame between Horizontal and Portrait">Frame: ${orientationLabel}</button>
                                 <button type="button" data-edit-id="${ex.id}" class="px-3 py-1 rounded-full border border-brass/50 text-forest text-[11px] font-medium hover:bg-cream">Edit Plaque</button>
                                 ${state.exhibits.length > 1 ? `<button type="button" data-delete-id="${ex.id}" class="px-3 py-1 rounded-full border border-burgundy/40 text-burgundy text-[11px] font-medium hover:bg-burgundy/10">Delete</button>` : ''}
                             </div>
@@ -742,6 +775,17 @@
                     e.stopPropagation();
                     pendingUploadExhibitId = btn.dataset.uploadId;
                     document.getElementById('photo-upload-input').click();
+                });
+            });
+            grid.querySelectorAll('[data-orientation-id]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const ex = state.exhibits.find(item => item.id === btn.dataset.orientationId);
+                    if (!ex) return;
+                    ex.orientation = ex.orientation === 'portrait' ? 'horizontal' : 'portrait';
+                    saveState();
+                    renderExhibits();
+                    showToast(`Frame set to ${ex.orientation === 'portrait' ? 'Portrait' : 'Horizontal'}.`);
                 });
             });
             grid.querySelectorAll('[data-edit-id]').forEach(btn => {
@@ -807,7 +851,7 @@
         function openSpotlight(index) {
             if (!state.exhibits.length) return;
             currentSpotlightIndex = (index + state.exhibits.length) % state.exhibits.length;
-            const ex = state.exhibits[currentSpotlightIndex];
+            const ex = normalizeExhibit(state.exhibits[currentSpotlightIndex]);
             document.getElementById('spotlight-img').src = ex.image;
             document.getElementById('spotlight-num').textContent = `Exhibit ${String(currentSpotlightIndex + 1).padStart(2, '0')} of ${state.exhibits.length}${ex.date ? ' · ' + ex.date : ''}`;
             document.getElementById('spotlight-title').textContent = ex.title;
@@ -825,13 +869,16 @@
         function openEditExhibitModal(id) {
             const ex = state.exhibits.find(item => item.id === id);
             if (!ex) return;
-            document.getElementById('edit-exhibit-id').value = ex.id;
-            document.getElementById('edit-exhibit-title').value = ex.title;
-            document.getElementById('edit-exhibit-date').value = ex.date || '';
-            document.getElementById('edit-exhibit-caption').value = ex.caption || '';
+            const norm = normalizeExhibit(ex);
+            document.getElementById('edit-exhibit-id').value = norm.id;
+            document.getElementById('edit-exhibit-title').value = norm.title;
+            document.getElementById('edit-exhibit-date').value = norm.date || '';
+            document.getElementById('edit-exhibit-orientation').value = norm.orientation;
+            document.getElementById('edit-exhibit-caption').value = norm.caption || '';
             editExhibitModal.classList.remove('modal-hidden');
         }
         document.getElementById('cancel-edit-exhibit-btn').addEventListener('click', () => editExhibitModal.classList.add('modal-hidden'));
+        editExhibitModal.addEventListener('click', (e) => { if (e.target === editExhibitModal) editExhibitModal.classList.add('modal-hidden'); });
         document.getElementById('edit-exhibit-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('edit-exhibit-id').value;
@@ -839,10 +886,11 @@
             if (ex) {
                 ex.title = document.getElementById('edit-exhibit-title').value.trim();
                 ex.date = document.getElementById('edit-exhibit-date').value.trim();
+                ex.orientation = document.getElementById('edit-exhibit-orientation').value === 'portrait' ? 'portrait' : 'horizontal';
                 ex.caption = document.getElementById('edit-exhibit-caption').value.trim();
                 saveState();
                 renderExhibits();
-                showToast('Plaque saved!');
+                showToast('Plaque & frame saved!');
             }
             editExhibitModal.classList.add('modal-hidden');
         });
@@ -888,7 +936,8 @@
                 id: newId,
                 title: 'New Memory',
                 date: 'New Chapter',
-                caption: 'Click Edit Plaque or Upload Photo in Curator Mode.',
+                orientation: 'horizontal',
+                caption: 'Click Edit Plaque, toggle Frame orientation, or Upload Photo in Curator Mode.',
                 image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
             });
             saveState();
