@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Museum of Us — A Christmas Exhibit for Jernita Sihombing</title>
+    <title>The Museum of Us — A Christmas Exhibit for Nita</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -124,7 +124,7 @@
             </div>
             <p class="text-[11px] uppercase tracking-[0.25em] text-brass-dark font-semibold mb-1" data-i18n="privateExhibit">Private Christmas Exhibit</p>
             <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-2" data-i18n="museumTitle">The Museum of Us</h1>
-            <p class="text-xs sm:text-sm text-charcoal/70 mb-6" data-i18n="pinSubtitle">Enter the 6-digit passcode to unlock this exhibit Jernita.</p>
+            <p class="text-xs sm:text-sm text-charcoal/70 mb-6" data-i18n="pinSubtitle">Enter the 6-digit passcode to unlock this exhibit for Nita.</p>
 
             <!-- 6 Individual Square PIN Boxes -->
             <div id="pin-container" class="flex items-center justify-center gap-2 sm:gap-2.5 mb-4">
@@ -177,6 +177,11 @@
                         <button type="button" data-lang="id" class="px-2 py-1 rounded-full transition">ID</button>
                     </div>
 
+                    <!-- Background Music Toggle (Repo-hosted MP3) -->
+                    <button id="music-toggle-btn" type="button" aria-pressed="false" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium" title="Toggle background music">
+                        <span id="music-label">♪ Off</span>
+                    </button>
+
                     <!-- Snow Toggle Button -->
                     <button id="snow-toggle-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-brass/40 bg-cream/80 text-forest hover:bg-brass/15 transition text-xs font-medium" title="Toggle falling snow">
                         <span id="snow-label">❄ On</span>
@@ -185,16 +190,11 @@
             </div>
         </header>
 
+        <!-- Hidden Repo Audio Element -->
+        <audio id="museum-bgm" src="./assets/christmas-museum.mp3" loop preload="none"></audio>
+
         <!-- Main Content -->
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-            <!-- Hero Section -->
-            <section class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-up">
-                <p class="text-xs uppercase tracking-[0.28em] text-burgundy font-semibold mb-2" data-i18n="heroGreeting">Merry Christmas, Jernita Sihombing</p>
-                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-forest leading-tight mb-4" data-i18n="heroTitle">
-                    A Quiet Gallery of Our Favorite Moments
-                </h1>
-                <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed" data-i18n="heroSubtitle">
-                    Every frame holds a memory, a laugh, and a reason why my heart always chooses you. Tap any frame to step closer.
                 </p>
             </section>
 
@@ -208,7 +208,7 @@
                     </div>
                     <div>
                         <p class="text-sm font-semibold text-brass-light" data-i18n="curatorActive">Curator Mode Active</p>
-                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed" data-i18n="curatorNote">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Jernita.</p>
+                        <p id="curator-sync-note" class="text-xs text-ivory/80 leading-relaxed" data-i18n="curatorNote">Upload your own photos, set each frame to Horizontal or Portrait, and personalize plaques. Real-time Cloud Sync connects automatically to share updates with Nita.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -240,7 +240,7 @@
         <!-- Footer -->
         <footer class="border-t border-brass/25 bg-cream/60 py-6 px-4 text-center">
             <div class="max-w-6xl mx-auto flex flex-col items-center justify-center gap-3">
-                <p class="font-serif text-base text-forest" data-i18n="footerText">Curated with love for Jernita Sihombing · Merry Christmas</p>
+                <p class="font-serif text-base text-forest" data-i18n="footerText">Curated with love for Nita · Merry Christmas</p>
                 <!-- Discreet Curator Settings Gear Icon (Locked with 460546) -->
                 <button id="footer-settings-btn" type="button" class="p-2 rounded-full text-charcoal/40 hover:text-forest hover:bg-brass/15 transition" title="Curator Settings" aria-label="Curator Settings">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -444,6 +444,7 @@
 
         let pendingUploadExhibitId = null;
         let currentSpotlightIndex = 0;
+        let pinVisible = false;
 
         let cloudConfig = null;
         let cloudRoomId = DEFAULT_ROOM_ID;
@@ -760,7 +761,11 @@
                 langChangedId: 'Bahasa diubah ke Indonesia.',
                 langChangedEn: 'Language switched to English.',
                 snowOn: '❄ On',
-                snowOff: '❄ Off'
+                snowOff: '❄ Off',
+                musicOn: '♪ On',
+                musicOff: '♪ Off',
+                musicUnavailable: '♪ N/A',
+                musicError: 'Could not play audio file. Check assets/christmas-museum.mp3.'
             },
             id: {
                 privateExhibit: 'Pameran Natal Pribadi',
@@ -832,7 +837,11 @@
                 langChangedId: 'Bahasa diubah ke Indonesia.',
                 langChangedEn: 'Language switched to English.',
                 snowOn: '❄ Aktif',
-                snowOff: '❄ Mati'
+                snowOff: '❄ Mati',
+                musicOn: '♪ Aktif',
+                musicOff: '♪ Mati',
+                musicUnavailable: '♪ Kosong',
+                musicError: 'Gagal memutar audio. Periksa assets/christmas-museum.mp3.'
             }
         };
 
@@ -886,6 +895,8 @@
 
             const snowLabel = document.getElementById('snow-label');
             if (snowLabel) snowLabel.textContent = state.snowEnabled ? t('snowOn') : t('snowOff');
+
+            syncMusicButtonUI();
 
             const cloudLabel = document.getElementById('cloud-label');
             if (cloudLabel) {
@@ -1207,117 +1218,158 @@
             const ok = await connectCloudSync(parsed, roomVal);
             if (ok) {
                 closeCloudModal();
-                showToast('Live Cloud Sync connected!');
+                showToast(t('liveSync'));
             } else {
-                cloudFeedback.textContent = 'Connection failed. Check Firebase settings.';
+                cloudFeedback.textContent = 'Connection failed.';
             }
         });
 
-        // PIN Lock Screen Logic
-        const lockScreen = document.getElementById('lock-screen');
-        const pinContainer = document.getElementById('pin-container');
-        const pinInputs = Array.from(pinContainer.querySelectorAll('.pin-box'));
-        const pinError = document.getElementById('pin-error');
-        let pinVisible = false;
-
-        function clearPinInputs() {
-            pinInputs.forEach(inp => inp.value = '');
-            pinError.textContent = '';
-            pinInputs[0]?.focus();
-        }
-
-        function unlockMuseum() {
-            try { sessionStorage.setItem(UNLOCK_SESSION_KEY, '1'); } catch (_) {}
-            lockScreen.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => lockScreen.classList.add('modal-hidden'), 450);
-        }
-
-        function showLockScreen() {
-            try { sessionStorage.removeItem(UNLOCK_SESSION_KEY); } catch (_) {}
-            clearPinInputs();
-            lockScreen.classList.remove('modal-hidden', 'opacity-0', 'pointer-events-none');
-            setTimeout(() => pinInputs[0]?.focus(), 100);
-        }
-
-        function checkPin() {
-            const entered = pinInputs.map(i => i.value).join('');
-            if (entered.length < 6) return;
-            if (entered === REQUIRED_PIN) {
-                pinError.textContent = '';
-                unlockMuseum();
-            } else {
-                pinError.textContent = t('wrongPin');
-                pinContainer.classList.remove('animate-shake');
-                void pinContainer.offsetWidth;
-                pinContainer.classList.add('animate-shake');
-                setTimeout(clearPinInputs, 450);
-            }
-        }
-
-        pinInputs.forEach((inp, idx) => {
-            inp.addEventListener('input', () => {
-                inp.value = inp.value.replace(/\D/g, '').slice(-1);
-                if (inp.value && idx < pinInputs.length - 1) pinInputs[idx + 1].focus();
-                checkPin();
-            });
-            inp.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !inp.value && idx > 0) pinInputs[idx - 1].focus();
-            });
-            inp.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-                pasted.split('').forEach((ch, i) => { if (pinInputs[i]) pinInputs[i].value = ch; });
-                checkPin();
-            });
-        });
-
-        document.getElementById('toggle-pin-visibility').addEventListener('click', (e) => {
-            pinVisible = !pinVisible;
-            pinInputs.forEach(inp => inp.type = pinVisible ? 'text' : 'password');
-            e.target.textContent = pinVisible ? t('hideDigits') : t('showDigits');
-        });
-        document.getElementById('clear-pin-btn').addEventListener('click', clearPinInputs);
-        document.getElementById('lock-museum-btn').addEventListener('click', showLockScreen);
-
-        // Gentle Snow Canvas
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
-        let flakes = [];
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        function initSnow() {
-            resizeCanvas();
-            flakes = Array.from({ length: 45 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.5 + 1,
-                speed: Math.random() * 0.7 + 0.3,
-                drift: Math.random() * 0.5 - 0.25
-            }));
-        }
-        function drawSnow() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if (state.snowEnabled) {
-                ctx.fillStyle = 'rgba(217, 190, 128, 0.55)';
-                flakes.forEach(f => {
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    f.y += f.speed;
-                    f.x += f.drift;
-                    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-                    if (f.x > canvas.width) f.x = 0;
-                    if (f.x < 0) f.x = canvas.width;
-                });
-            }
-            requestAnimationFrame(drawSnow);
-        }
-        window.addEventListener('resize', resizeCanvas);
+        // Snow Toggle
         document.getElementById('snow-toggle-btn').addEventListener('click', () => {
             state.snowEnabled = !state.snowEnabled;
             document.getElementById('snow-label').textContent = state.snowEnabled ? t('snowOn') : t('snowOff');
+        });
+
+        // PIN Lock Screen Controls
+        const lockScreen = document.getElementById('lock-screen');
+        const pinInputs = Array.from(document.querySelectorAll('#pin-container .pin-box'));
+        const pinError = document.getElementById('pin-error');
+        const togglePinBtn = document.getElementById('toggle-pin-visibility');
+        const clearPinBtn = document.getElementById('clear-pin-btn');
+
+        function getEnteredPin() {
+            return pinInputs.map(input => input.value).join('');
+        }
+
+        function clearPinInputs(focusFirst = false) {
+            pinInputs.forEach(input => { input.value = ''; });
+            if (pinError) pinError.textContent = '';
+            if (focusFirst && pinInputs[0]) pinInputs[0].focus();
+        }
+
+        function setPinVisibility(visible) {
+            pinVisible = Boolean(visible);
+            const type = pinVisible ? 'text' : 'password';
+            pinInputs.forEach(input => { input.type = type; });
+            if (togglePinBtn) {
+                togglePinBtn.textContent = pinVisible ? t('hideDigits') : t('showDigits');
+            }
+        }
+
+        function showLockScreen(focusFirst = true) {
+            if (!lockScreen) return;
+            lockScreen.classList.remove('modal-hidden', 'opacity-0', 'pointer-events-none');
+            clearPinInputs(focusFirst);
+        }
+
+        function unlockMuseum(persistSession = true) {
+            if (persistSession) {
+                try { sessionStorage.setItem(UNLOCK_SESSION_KEY, '1'); } catch (_) {}
+            }
+            if (!lockScreen) return;
+            lockScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => lockScreen.classList.add('modal-hidden'), 300);
+        }
+
+        function verifyEnteredPin() {
+            const code = getEnteredPin();
+            if (code.length < REQUIRED_PIN.length) return;
+            if (code === REQUIRED_PIN) {
+                unlockMuseum(true);
+            } else {
+                if (pinError) pinError.textContent = t('wrongPin');
+                const container = document.getElementById('pin-container');
+                if (container) {
+                    container.classList.remove('animate-shake');
+                    void container.offsetWidth;
+                    container.classList.add('animate-shake');
+                }
+                setTimeout(() => clearPinInputs(true), 250);
+            }
+        }
+
+        pinInputs.forEach((input, idx) => {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, 1);
+                if (pinError) pinError.textContent = '';
+                if (input.value && idx < pinInputs.length - 1) {
+                    pinInputs[idx + 1].focus();
+                }
+                verifyEnteredPin();
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && idx > 0) {
+                    pinInputs[idx - 1].focus();
+                }
+            });
+            input.addEventListener('paste', (e) => {
+                const pasted = (e.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, REQUIRED_PIN.length);
+                if (!pasted) return;
+                e.preventDefault();
+                pasted.split('').forEach((digit, i) => {
+                    if (pinInputs[i]) pinInputs[i].value = digit;
+                });
+                const nextIdx = Math.min(pasted.length, pinInputs.length - 1);
+                if (pinInputs[nextIdx]) pinInputs[nextIdx].focus();
+                verifyEnteredPin();
+            });
+        });
+
+        togglePinBtn?.addEventListener('click', () => setPinVisibility(!pinVisible));
+        clearPinBtn?.addEventListener('click', () => clearPinInputs(true));
+
+        document.getElementById('lock-museum-btn')?.addEventListener('click', () => {
+            try { sessionStorage.removeItem(UNLOCK_SESSION_KEY); } catch (_) {}
+            state.curatorMode = false;
+            saveLocalCacheOnly();
+            updateModeUI();
+            showLockScreen(true);
+        });
+
+        // Repo-Hosted Background Music Controls
+        const bgmEl = document.getElementById('museum-bgm');
+        const musicBtn = document.getElementById('music-toggle-btn');
+        const musicLabel = document.getElementById('music-label');
+        let musicUnavailable = false;
+
+        function syncMusicButtonUI() {
+            if (!bgmEl || !musicBtn || !musicLabel) return;
+            if (musicUnavailable) {
+                musicLabel.textContent = t('musicUnavailable');
+                musicBtn.setAttribute('aria-pressed', 'false');
+                return;
+            }
+            const playing = !bgmEl.paused;
+            musicBtn.setAttribute('aria-pressed', String(playing));
+            musicLabel.textContent = playing ? t('musicOn') : t('musicOff');
+        }
+
+        bgmEl?.addEventListener('error', () => {
+            musicUnavailable = true;
+            syncMusicButtonUI();
+        });
+        bgmEl?.addEventListener('play', () => {
+            musicUnavailable = false;
+            syncMusicButtonUI();
+        });
+        bgmEl?.addEventListener('pause', syncMusicButtonUI);
+
+        musicBtn?.addEventListener('click', async () => {
+            if (!bgmEl) return;
+            if (!bgmEl.paused) {
+                bgmEl.pause();
+                syncMusicButtonUI();
+                return;
+            }
+            try {
+                await bgmEl.play();
+                musicUnavailable = false;
+                syncMusicButtonUI();
+            } catch (_) {
+                musicUnavailable = true;
+                syncMusicButtonUI();
+                showToast(t('musicError'), true);
+            }
         });
 
         document.querySelectorAll('#lang-toggle [data-lang]').forEach((btn) => {
@@ -1329,12 +1381,65 @@
             });
         });
 
+        // Falling Snow Canvas Animation
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            if (!snowCanvas) return;
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            if (!snowCanvas || !snowCtx) return;
+            resizeSnowCanvas();
+            const count = Math.min(80, Math.max(30, Math.floor(window.innerWidth / 22)));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: 1.5 + Math.random() * 3,
+                speedY: 0.6 + Math.random() * 1.4,
+                driftX: -0.4 + Math.random() * 0.8,
+                opacity: 0.35 + Math.random() * 0.55
+            }));
+            window.addEventListener('resize', resizeSnowCanvas);
+        }
+
+        function drawSnow() {
+            if (!snowCanvas || !snowCtx) return;
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            if (state.snowEnabled) {
+                for (const flake of snowflakes) {
+                    snowCtx.beginPath();
+                    snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                    snowCtx.fill();
+
+                    flake.y += flake.speedY;
+                    flake.x += flake.driftX + Math.sin(flake.y * 0.01) * 0.25;
+
+                    if (flake.y > snowCanvas.height + 10) {
+                        flake.y = -10;
+                        flake.x = Math.random() * snowCanvas.width;
+                    }
+                    if (flake.x > snowCanvas.width + 10) flake.x = -10;
+                    if (flake.x < -10) flake.x = snowCanvas.width + 10;
+                }
+            }
+
+            requestAnimationFrame(drawSnow);
+        }
+
         // Boot App
         window.addEventListener('load', () => {
             loadState();
             updateModeUI();
             applyLanguageUI();
             renderLetter();
+            syncMusicButtonUI();
             initSnow();
             drawSnow();
             document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
