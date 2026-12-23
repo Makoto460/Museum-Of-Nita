@@ -347,6 +347,22 @@
                     <label for="cloud-room-id" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Museum Room ID</label>
                     <input type="text" id="cloud-room-id" value="nita-christmas-2026" class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs sm:text-sm">
                 </div>
+                <div>
+                    <label for="cloud-config-json" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1">Firebase Config (JSON or JS Object)</label>
+                    <textarea id="cloud-config-json" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full px-3 py-2 rounded-lg bg-white border border-brass/40 focus:border-forest focus:outline-none text-xs font-mono"></textarea>
+                </div>
+                <p id="cloud-modal-feedback" class="text-xs text-burgundy min-h-[18px]"></p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button id="disconnect-cloud-btn" type="button" class="px-3.5 py-2 rounded-full border border-burgundy/40 text-burgundy text-xs font-medium hover:bg-burgundy/10">Use Local Only</button>
+                    <div class="flex gap-2">
+                        <button id="cancel-cloud-btn" type="button" class="px-4 py-2 rounded-full border border-brass/40 text-xs font-medium text-charcoal hover:bg-cream">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-full bg-forest text-ivory text-xs font-semibold hover:bg-forest-light shadow-sm">Connect &amp; Sync</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- CURATOR ACCESS PIN MODAL (Passcode: 460546) -->
     <div id="curator-pin-modal" class="fixed inset-0 z-50 modal-hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="curator-pin-title">
         <div class="bg-ivory border border-brass/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
@@ -635,10 +651,6 @@
             state.letter = { ...DEFAULT_LETTER };
             state.curatorMode = false;
         }
-            } catch (_) {}
-            state.exhibits = DEFAULT_EXHIBITS.map(e => ({ ...e }));
-            state.letter = { ...DEFAULT_LETTER };
-        }
 
         function saveLocalCacheOnly() {
             try {
@@ -839,6 +851,17 @@
         document.getElementById('add-exhibit-btn').addEventListener('click', () => {
             const newId = 'ex-' + Date.now();
             state.exhibits.push({
+                id: newId,
+                title: 'New Memory',
+                date: 'New Chapter',
+                caption: 'Click Edit Plaque or Upload Photo in Curator Mode.',
+                image: 'https://placehold.co/800x600/1B3529/D9BE80?text=Upload+Photo'
+            });
+            saveState();
+            renderExhibits();
+            showToast('New frame added!');
+        });
+
         // Footer Settings Icon -> Curator PIN Modal (460546)
         const curatorPinModal = document.getElementById('curator-pin-modal');
         const curatorPinInput = document.getElementById('curator-pin-input');
